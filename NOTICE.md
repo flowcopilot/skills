@@ -2,27 +2,27 @@
 
 ## Ax skill
 
-The files under `skills/ax/` derive from [ax-llm/ax](https://github.com/ax-llm/ax) revision `f60ce12a5a7a0de6d7bf420400ca77934ea61504`, licensed under Apache License 2.0, retained in `skills/ax/licenses/ax-LICENSE`.
+The files under `skills/ax/` derive from [ax-llm/ax](https://github.com/ax-llm/ax) revision `7f246d26619854097c66e05f59a89b58408fab04`, licensed under Apache License 2.0, retained in `skills/ax/licenses/ax-LICENSE`.
 
-The imported revision is dated 2026-11-19. Flow Copilot combines the TypeScript skills into one Agent Skills package, replaces their top-level metadata with one router, moves each skill's instructions into a reference, moves shared reference files to `references/shared/` with adjusted links, and records the source package version.
+The imported revision is dated 2026-12-01. Flow Copilot combines the TypeScript skills into one Agent Skills package, replaces their top-level metadata with one router, moves each skill's instructions into a reference, moves shared reference files to `references/shared/` with adjusted links, and records the source package version.
 
 ## Convex skill
 
-The files under `skills/convex/` derive from [get-convex/agent-skills](https://github.com/get-convex/agent-skills) revision `603f4920e15334e26614dcdca44816a4007ee255`, licensed under Apache License 2.0, retained in `skills/convex/licenses/convex-LICENSE`.
+The files under `skills/convex/` derive from [get-convex/agent-skills](https://github.com/get-convex/agent-skills) revision `a4e8db88b6082753ddd6524066239b4919445d48`, licensed under Apache License 2.0, retained in `skills/convex/licenses/convex-LICENSE`.
 
-The imported revision is dated 2026-11-20. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves capability instructions into references, and adjusts links for their new locations.
+The imported revision is dated 2026-11-30. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves capability instructions into references, and adjusts links for their new locations.
 
 ## Cloudflare skill
 
-The files under `skills/cloudflare/` derive from [cloudflare/skills](https://github.com/cloudflare/skills) revision `14472d57ac968d1a0322a568077277209b259183`, licensed under Apache License 2.0, retained in `skills/cloudflare/licenses/cloudflare-LICENSE`.
+The files under `skills/cloudflare/` derive from [cloudflare/skills](https://github.com/cloudflare/skills) revision `2487fd59c1c1dea517350e38d0a80ec13e03ee30`, licensed under Apache License 2.0, retained in `skills/cloudflare/licenses/cloudflare-LICENSE`.
 
-The imported revision is dated 2026-11-23. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
+The imported revision is dated 2026-12-02. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
 
 ## Expo skill
 
-The files under `skills/expo/` derive from [expo/skills](https://github.com/expo/skills) revision `88d9bd79f3fa8452a778fbac65bae162c0b32ce4`, licensed under the MIT License, retained in `skills/expo/LICENSE`. The animation reference also retains its upstream copyright notice in `skills/expo/references/expo-animation/LICENSE`.
+The files under `skills/expo/` derive from [expo/skills](https://github.com/expo/skills) revision `a857fb5364531d58c6e702b3398acfbf40bbaf4b`, licensed under the MIT License, retained in `skills/expo/LICENSE`. The animation reference also retains its upstream copyright notice in `skills/expo/references/expo-animation/LICENSE`.
 
-The imported revision is dated 2026-11-20. Flow Copilot combines all skills from plugins/expo/skills into one Agent Skills package, uses the directory README index as the router, moves workflow instructions and supporting files into references, adjusts paths, and preserves helper scripts. It also updates feedback commands to use --message and corrects Observe event terminology and the MCP documentation link. Plugin metadata and hooks are not imported.
+The imported revision is dated 2026-12-01. Flow Copilot combines all skills from plugins/expo/skills into one Agent Skills package, uses the directory README index as the router, moves workflow instructions and supporting files into references, adjusts paths, and preserves helper scripts. It also updates feedback commands to use --message and corrects Observe event terminology and the MCP documentation link. Plugin metadata and hooks are not imported.
 
 ## React Native skill
 
@@ -30,7 +30,7 @@ Flow Copilot combines both collections into one skill, replaces skill entry file
 
 ### Software Mansion
 
-Imported from [software-mansion-labs/skills](https://github.com/software-mansion-labs/skills) revision `93a1d83097245f50a61fc2ee7a85b953c4f1be1a`, dated 2026-11-23. The upstream plugin metadata declares MIT; the repository provides no standalone LICENSE file. Its declaration and author metadata are retained in `skills/react-native/licenses/software-mansion-marketplace.json`.
+Imported from [software-mansion-labs/skills](https://github.com/software-mansion-labs/skills) revision `c8b363de4d580361a6f477184d43d742ae8b2f46`, dated 2026-11-24. The upstream plugin metadata declares MIT; the repository provides no standalone LICENSE file. Its declaration and author metadata are retained in `skills/react-native/licenses/software-mansion-marketplace.json`.
 
 ### Callstack
 
@@ -38,9 +38,9 @@ Imported from [callstackincubator/agent-skills](https://github.com/callstackincu
 
 ## Clerk skill
 
-The files under `skills/clerk/` derive from [clerk/skills](https://github.com/clerk/skills) revision `e9a94f271affdfe9325da63d3267ff29d543fd7f`, licensed under the MIT License. The upstream repository has no standalone LICENSE file; its plugin metadata declaring MIT is retained in `skills/clerk/licenses/clerk-plugin.json`.
+The files under `skills/clerk/` derive from [clerk/skills](https://github.com/clerk/skills) revision `0a5a49e6fe3d57c34d307a17e0f711ccd63fb409`, licensed under the MIT License. The upstream repository has no standalone LICENSE file; its plugin metadata declaring MIT is retained in `skills/clerk/licenses/clerk-plugin.json`.
 
-The imported revision is dated 2026-11-23. Flow Copilot imports a selected subset of the skills: all core and feature skills, the React and TanStack Start framework skills, and the Expo mobile skill. It replaces the upstream router with one router that keeps its version table, moves skill instructions and supporting files into references, adjusts links and script paths, and links former skill names to their references. It also removes Cache Components default claims and directs subscription cancellation to the profile components. Evaluation fixtures, starter templates, and plugin metadata are not imported.
+The imported revision is dated 2026-11-25. Flow Copilot imports a selected subset of the skills: all core and feature skills, the React and TanStack Start framework skills, and the Expo mobile skill. It replaces the upstream router with one router that keeps its version table, moves skill instructions and supporting files into references, adjusts links and script paths, and links former skill names to their references. It also removes Cache Components default claims and directs subscription cancellation to the profile components. Evaluation fixtures, starter templates, and plugin metadata are not imported.
 
 ## Design Engineering skill
 
@@ -48,7 +48,7 @@ Flow Copilot combines both collections into one skill, replaces skill entry file
 
 ### Emil Kowalski
 
-Imported from [emilkowalski/skills](https://github.com/emilkowalski/skills) revision `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`, dated 2026-11-15. The upstream MIT license and copyright notice are retained in `skills/design-engineering/licenses/emil-kowalski-LICENSE`.
+Imported from [emilkowalski/skills](https://github.com/emilkowalski/skills) revision `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`, dated 2026-12-02. The upstream MIT license and copyright notice are retained in `skills/design-engineering/licenses/emil-kowalski-LICENSE`.
 
 ### Jakub Krehel
 
@@ -60,11 +60,11 @@ Flow Copilot combines selected skills from both sources into one skill. It repla
 
 ### pstack
 
-Imported from [cursor/plugins](https://github.com/cursor/plugins) revision `005d8f6e8ec057b738adcd08a08b30db0478402d`, dated 2026-11-23. It imports the `unslop` and `technical-writing` skills from `pstack/skills/`. The upstream MIT license and copyright notice are retained in `skills/clarity/licenses/pstack-LICENSE`.
+Imported from [cursor/plugins](https://github.com/cursor/plugins) revision `398a4386fc824cb5e5aa538b156fccc93c73857a`, dated 2026-12-01. It imports the `unslop` and `technical-writing` skills from `pstack/skills/`. The upstream MIT license and copyright notice are retained in `skills/clarity/licenses/pstack-LICENSE`.
 
 ### Matt Pocock
 
-Imported from [mattpocock/skills](https://github.com/mattpocock/skills) revision `abeeaf95660ba9e8b7c753eb38f441ca707a8823`, dated 2026-11-19. It imports the `writing-for-agents` skills from `skills/productivity/`. The upstream MIT license and copyright notice are retained in `skills/clarity/licenses/matt-pocock-LICENSE`.
+Imported from [mattpocock/skills](https://github.com/mattpocock/skills) revision `fe3b143d813e0d9f0b22531e4e4c5f239745d643`, dated 2026-11-30. It imports the `writing-for-agents` skills from `skills/productivity/`. The upstream MIT license and copyright notice are retained in `skills/clarity/licenses/matt-pocock-LICENSE`.
 
 ## Agent Surf skill
 
@@ -72,15 +72,15 @@ Flow Copilot combines the skills of agent-browser, agent-device, and agent-deskt
 
 ### agent-browser
 
-Imported from [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) revision `0a923358ea989d7602f0d06507ad3447c62ffe9b`, dated 2026-11-23, from its `skill-data/` directory. The upstream Apache License 2.0 is retained in `skills/agent-surf/licenses/agent-browser-LICENSE`.
+Imported from [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) revision `1db5fe0ee5fb66edeed895fff9f562276d8329ee`, dated 2026-12-02, from its `skill-data/` directory. The upstream Apache License 2.0 is retained in `skills/agent-surf/licenses/agent-browser-LICENSE`.
 
 ### agent-device
 
-Imported from [callstack/agent-device](https://github.com/callstack/agent-device) revision `63fe1b6fe91f9148f0be8a73ca7c357a563011db`, dated 2026-11-24, from its `skills/` directory. The upstream MIT license and copyright notice are retained in `skills/agent-surf/licenses/agent-device-LICENSE`.
+Imported from [callstack/agent-device](https://github.com/callstack/agent-device) revision `86188448f4b08cca5e4d9034f503af1a56965806`, dated 2026-12-02, from its `skills/` directory. The upstream MIT license and copyright notice are retained in `skills/agent-surf/licenses/agent-device-LICENSE`.
 
 ### agent-desktop
 
-Imported from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) revision `ce2ddf07226346818de2a1c6bae9869cfad142df`, dated 2026-11-23, from its `skills/` directory. The upstream Apache License 2.0 is retained in `skills/agent-surf/licenses/agent-desktop-LICENSE`.
+Imported from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) revision `3f4e8f8b438afd12dc7b64bc4786cb16983a3265`, dated 2026-12-01, from its `skills/` directory. The upstream Apache License 2.0 is retained in `skills/agent-surf/licenses/agent-desktop-LICENSE`.
 
 ## gh-stack skill
 

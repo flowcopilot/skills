@@ -4,7 +4,7 @@ description: Load this skill before you read or change code in a project whose p
 license: MIT
 metadata:
   author: flowcopilot
-  upstream: software-mansion-labs/skills@93a1d83097245f50a61fc2ee7a85b953c4f1be1a
+  upstream: software-mansion-labs/skills@c8b363de4d580361a6f477184d43d742ae8b2f46
   upstream_callstack: "callstackincubator/agent-skills@59e9d17446a248b21d86f078fcd0bd2d36db1ca4"
 ---
 

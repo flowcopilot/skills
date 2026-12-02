@@ -4,7 +4,7 @@ description: Load this skill before you read or change code in a project whose p
 license: MIT
 metadata:
   author: flowcopilot
-  upstream: expo/skills@88d9bd79f3fa8452a778fbac65bae162c0b32ce4
+  upstream: expo/skills@a857fb5364531d58c6e702b3398acfbf40bbaf4b
 ---
 
 <!-- Modified by Flow Copilot from expo/skills. -->

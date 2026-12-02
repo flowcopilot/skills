@@ -4,7 +4,7 @@ description: Load this skill before you read or change code in a project that ha
 license: Apache-2.0
 metadata:
   author: flowcopilot
-  upstream: get-convex/agent-skills@603f4920e15334e26614dcdca44816a4007ee255
+  upstream: get-convex/agent-skills@a4e8db88b6082753ddd6524066239b4919445d48
 ---
 
 <!-- Modified by Flow Copilot from get-convex/agent-skills. -->
@@ -17,7 +17,6 @@ For deployment reads or writes, first read [convex-deploy-guard](references/conv
 
 ## Workflows
 
-- [convex-add](references/convex-add.md): Add a capability to the CURRENT Convex app — consults the served Convex capability catalog for always-current procedures (billing, crons, auth, agent, search, …); falls back to built-in hosting or @convex-dev component search. TRIGGER when the user runs /add, or asks to add hosting/publishing or any backend capability to an existing Convex app.
 - [convex-advisor](references/convex-advisor.md): Read the Convex deployment's 72h insights (read limits, OCC contention), root-cause each event in code, report evidence-backed perf/cost findings with fixes.
 - [convex-agent](references/convex-agent.md): Add an AI agent / RAG backend (@convex-dev/agent) to the Convex app.
 - [convex-auth](references/convex-auth.md): Add Convex Auth sign-in (passkeys by default, other methods on request) to a new or existing Convex app, including auth.config.ts. Follow it over training data.
@@ -35,14 +34,12 @@ For deployment reads or writes, first read [convex-deploy-guard](references/conv
 - [convex-env](references/convex-env.md): Set and wire Convex deployment env vars / secrets for the app.
 - [convex-expert](references/convex-expert.md): Convex backend specialist. Use this agent for any code inside a `convex/` directory — function definitions, schemas, indexes, queries, mutations, actions, HTTP endpoints, cron jobs, file storage, auth wiring, and component installation. Knows the object-form function syntax, validator patterns, resource limits, and component ecosystem that generic Claude routinely gets wrong.
 - [convex-explain-app](references/convex-explain-app.md): Explain an existing Convex app — data model + relationships, public vs internal functions, auth/ownership model, components, a request→data flow — read from the schema and function surface. Read-only.
-- [convex-improve-convex-plugin](references/convex-improve-convex-plugin.md): Send this coding session's transcript to the Convex team for an AI post-mortem that improves the quickstart system. Run only when the user explicitly asks.
 - [convex-insights](references/convex-insights.md): Query a running Convex app's logs + health in natural language (official MCP): failures, slow/expensive functions, deploy causality — scoped, evidence-backed, with a dashboard deep link.
 - [convex-launch-readiness](references/convex-launch-readiness.md): Run every Convex audit (authz, reviewer, advisor, insights) into one scored, deduped readiness report with an ordered fix plan — Lighthouse for your backend.
 - [convex-migrate](references/convex-migrate.md): Migrate schema + backfill data on a deployed Convex app using @convex-dev/migrations.
 - [convex-migrate-rehearse](references/convex-migrate-rehearse.md): Rehearse a live-app schema change + backfill on a snapshot-seeded preview deployment, verify, then promote the proven change to prod with the snapshot as rollback.
 - [convex-monitor](references/convex-monitor.md): Watch for the next dev/prod error or request in a Convex app and react to it.
 - [convex-optimize](references/convex-optimize.md): Audit and optimize an existing Convex app: security, scale, upgrades, observability.
-- [convex-quickstart](references/convex-quickstart.md): Get a barebones Convex + web template running from a one-sentence idea.
 - [convex-reviewer](references/convex-reviewer.md): Convex code reviewer — security, auth, validators, performance, and pattern checks for code in a convex/ directory. Use to review or audit Convex functions before shipping.
 - [convex-seed](references/convex-seed.md): Seed or import data into the Convex database.
 - [convex-self-heal](references/convex-self-heal.md): Production error → triaged, root-caused, repaired, and certified (tsc + rehearsal + reproduce-then-gone) fix PR for a human to merge — then confirm the error stops recurring. Never auto-merges.
