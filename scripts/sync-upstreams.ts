@@ -548,9 +548,6 @@ function syncExpo(checkout: Checkout): string[] {
   patchGeneratedFile(resolve(target, "references/eas-observe/library-integrations.md"), [
     ["Their reports are user-defined events and errors", "Their reports are SDK and integration events and errors"],
   ]);
-  patchGeneratedFile(resolve(target, "references/eas-observe/queries.md"), [[
-    "https://docs.expo.dev/eas/observe/mcp/", "https://docs.expo.dev/eas/ai/mcp/",
-  ]]);
   // Upstream names files by paths that are wrong in the combined layout, or in the upstream one.
   patchGeneratedFile(resolve(target, "references/expo-overview.md"), [[
     "`expo-overview/native-ios.md` covers", "`eas-app-stores/native-ios.md` covers",
@@ -1184,12 +1181,6 @@ function syncAgentSurf(checkouts: Record<typeof agentSurfSources[number], Checko
   for (const path of ["references/agent-browser/slack/references/slack-tasks.md", "references/agent-browser/slack/templates/slack-report-template.md"]) {
     if (!existsSync(resolve(target, path))) throw new Error(`agent-surf: router links missing slack file ${path}`);
   }
-  const desktopDirectory = resolve(target, "references/agent-desktop/agent-desktop/references");
-  const desktopNames = readdirSync(desktopDirectory).filter((file) => file.endsWith(".md")).sort();
-  if (desktopNames.length === 0) throw new Error("agent-surf: agent-desktop has no named references");
-  const desktopReferences = desktopNames
-    .map((file) => `[${file.replace(/\.md$/, "")}](references/agent-desktop/agent-desktop/references/${file})`)
-    .join(", ");
   const first = checkouts["agent-browser"];
   writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you drive a browser, an iOS or Android device, a simulator or emulator, or a desktop app, or write a shell script that drives one, or when package.json or the task names agent-browser, agent-device, or agent-desktop. Covers web automation, screenshots and scraping, Electron apps and Slack, mobile and TV apps, exploratory QA, and native desktop apps on macOS, Windows, and Linux. Do not load it for Playwright, Cypress, Detox, or XCUITest test files.",
@@ -1218,7 +1209,7 @@ Read the bundled reference before the first command. It works when the CLI is no
 
 - \`agent-browser skills get <name>\`: \`references/agent-browser/<name>/index.md\`. For example, \`agent-browser skills get core\` is [core](references/agent-browser/core/index.md).
 - \`agent-browser skills get <name> --ref <reference>\`: the file with that path, name, or stem under \`references/agent-browser/<name>/\`. \`--full\` means every file in that directory.
-- \`agent-desktop skills get desktop\`: [agent-desktop](references/agent-desktop/agent-desktop/index.md). Its named references are ${desktopReferences}.
+- \`agent-desktop skills get desktop\`: [agent-desktop](references/agent-desktop/agent-desktop/index.md).
 - \`agent-desktop skills get platform\`: the guide for the current operating system, \`references/agent-desktop/agent-desktop-<os>/index.md\`, where \`<os>\` is \`macos\`, \`windows\`, or \`linux\`.
 - \`agent-desktop skills get <skill> <path>\`: \`references/agent-desktop/<skill>/<path>\`. The \`desktop\` skill name means \`agent-desktop\`.
 
