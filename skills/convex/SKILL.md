@@ -15,6 +15,19 @@ Use the target repository and installed package types as the source of truth. Re
 
 For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Ask for fresh approval before a production write. Use the target repository's package manager and existing scripts.
 
+## Start here
+
+Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- Any change to code in `convex/`, such as a schema, an index, a query, a mutation, an action, or an HTTP endpoint: [convex-expert](references/convex-expert.md).
+- A cron or another scheduled job: [convex-crons](references/convex-crons.md), and convex-expert for the functions it calls.
+- A new backend or a large feature: [convex-design](references/convex-design.md).
+- Sign-in: [convex-auth](references/convex-auth.md). Access checks in existing functions: [convex-authz](references/convex-authz.md).
+- A schema change with a data backfill on a deployed app: [convex-migrate](references/convex-migrate.md).
+- Tests for Convex functions: [convex-test](references/convex-test.md).
+- A review before you ship: [convex-reviewer](references/convex-reviewer.md).
+- An API that you are not sure of for the installed version: [convex-docs](references/convex-docs.md).
+
 ## Workflows
 
 - [convex-advisor](references/convex-advisor.md): Read the Convex deployment's 72h insights (read limits, OCC contention), root-cause each event in code, report evidence-backed perf/cost findings with fixes.

@@ -14,6 +14,19 @@ metadata:
 
 Use the installed `@ax-llm/ax` package and its types as the source of truth. Read only the references that match the task. A former `ax-*` skill name now refers to its file below. Do not expect separate Ax skills to be installed.
 
+## Start here
+
+Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- Signature fields: types, value constraints, optional fields, string syntax, or the builder: [ax-signature](references/ax-signature.md).
+- Running a generator with `ax()`, `forward()`, streaming, or assertions: [ax-gen](references/ax-gen.md).
+- Providers and models: [ax-ai](references/ax-ai.md).
+- Agents and tools: [ax-agent](references/ax-agent.md). With MCP tools, also read [ax-mcp](references/ax-mcp.md).
+- Several candidates, best-of-N, or a reward or score function: [ax-refine](references/ax-refine.md).
+- Workflows of several steps: [ax-flow](references/ax-flow.md).
+- Prompt optimization: [ax-gepa](references/ax-gepa.md). Agent tuning and evaluation: [ax-agent-optimize](references/ax-agent-optimize.md).
+- No line above fits: [ax-llm](references/ax-llm.md), which maps every guide.
+
 ## Workflows
 
 - [ax-agent](references/ax-agent.md): This skill helps an LLM generate correct core AxAgent code using @ax-llm/ax. Use when the user asks about agent(), child agents, namespaced functions, discovery mode, clarification, bubbleErrors, host-side final/clarification protocol, or ordinary agent runtime behavior. For MCP clients, native runtime modules, subscriptions, tasks, or authentication use ax-mcp alongside this skill. For RLM/code-runtime work use ax-agent-rlm; for callbacks and telemetry use ax-agent-observability; for recall/memory/skill loading use ax-agent-memory-skills; for agent.optimize(...) use ax-agent-optimize.
