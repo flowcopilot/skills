@@ -4,7 +4,7 @@ description: Load this skill before you build, change, or review UI components i
 license: MIT
 metadata:
   author: flowcopilot
-  upstream: emilkowalski/skills@64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
+  upstream: emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf
   upstream_jakub_krehel: "jakubkrehel/skills@672ae44ace6aaed65b86cbb1e2fd6fbea0e79578"
 ---
 
@@ -39,6 +39,7 @@ This bundle imports the skills directories of both repositories. Plugin metadata
 - [choreograph](references/emil-kowalski/choreograph/index.md): Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations.
 - [emil-design-eng](references/emil-kowalski/emil-design-eng/index.md): Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great.
 - [find-animation-opportunities](references/emil-kowalski/find-animation-opportunities/index.md): Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't.
+- [fix-layout-shift](references/emil-kowalski/fix-layout-shift/index.md): Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load.
 - [gestures](references/emil-kowalski/gestures/index.md): Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible.
 - [improve-animations](references/emil-kowalski/improve-animations/index.md): Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute.
 - [mobile-native](references/emil-kowalski/mobile-native/index.md): Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed.

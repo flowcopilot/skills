@@ -4,9 +4,9 @@ description: Load this skill before you drive a browser, an iOS or Android devic
 license: Apache-2.0 AND MIT
 metadata:
   author: flowcopilot
-  upstream: vercel-labs/agent-browser@0a923358ea989d7602f0d06507ad3447c62ffe9b
-  upstream_agent_device: "callstack/agent-device@63fe1b6fe91f9148f0be8a73ca7c357a563011db"
-  upstream_agent_desktop: "vercel-labs/agent-desktop@ce2ddf07226346818de2a1c6bae9869cfad142df"
+  upstream: vercel-labs/agent-browser@1db5fe0ee5fb66edeed895fff9f562276d8329ee
+  upstream_agent_device: "callstack/agent-device@86188448f4b08cca5e4d9034f503af1a56965806"
+  upstream_agent_desktop: "vercel-labs/agent-desktop@3f4e8f8b438afd12dc7b64bc4786cb16983a3265"
 ---
 
 <!-- Modified by Flow Copilot from vercel-labs/agent-browser. -->
@@ -31,7 +31,7 @@ Read the bundled reference before the first command. It works when the CLI is no
 
 - `agent-browser skills get <name>`: `references/agent-browser/<name>/index.md`. For example, `agent-browser skills get core` is [core](references/agent-browser/core/index.md).
 - `agent-browser skills get <name> --ref <reference>`: the file with that path, name, or stem under `references/agent-browser/<name>/`. `--full` means every file in that directory.
-- `agent-desktop skills get desktop`: [agent-desktop](references/agent-desktop/agent-desktop/index.md). Its named references are [commands-interaction](references/agent-desktop/agent-desktop/references/commands-interaction.md), [commands-observation](references/agent-desktop/agent-desktop/references/commands-observation.md), [commands-system](references/agent-desktop/agent-desktop/references/commands-system.md), [workflows](references/agent-desktop/agent-desktop/references/workflows.md).
+- `agent-desktop skills get desktop`: [agent-desktop](references/agent-desktop/agent-desktop/index.md).
 - `agent-desktop skills get platform`: the guide for the current operating system, `references/agent-desktop/agent-desktop-<os>/index.md`, where `<os>` is `macos`, `windows`, or `linux`.
 - `agent-desktop skills get <skill> <path>`: `references/agent-desktop/<skill>/<path>`. The `desktop` skill name means `agent-desktop`.
 
@@ -70,8 +70,8 @@ This bundle imports `skill-data/` from agent-browser and `skills/` from agent-de
 ## agent-desktop
 
 - [agent-desktop-ffi](references/agent-desktop/agent-desktop-ffi/index.md): C-ABI bindings over agent-desktop's PlatformAdapter.
-- [agent-desktop-linux](references/agent-desktop/agent-desktop-linux/index.md): Linux platform guide for the agent-desktop CLI.
-- [agent-desktop-macos](references/agent-desktop/agent-desktop-macos/index.md): macOS platform guide for the agent-desktop CLI.
-- [agent-desktop-windows](references/agent-desktop/agent-desktop-windows/index.md): Windows platform guide for the agent-desktop CLI.
-- [agent-desktop](references/agent-desktop/agent-desktop/index.md): Operate desktop applications on macOS, Windows and Linux through native accessibility trees, using the agent-desktop CLI.
+- [agent-desktop-linux](references/agent-desktop/agent-desktop-linux/index.md): Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals.
+- [agent-desktop-macos](references/agent-desktop/agent-desktop-macos/index.md): macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.
+- [agent-desktop-windows](references/agent-desktop/agent-desktop-windows/index.md): Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.
+- [agent-desktop](references/agent-desktop/agent-desktop/index.md): Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop.
 - [jev-desktop](references/agent-desktop/jev-desktop/index.md): Drive a desktop application from one plain-language goal, or resolve one intent at a time, without ever reading the accessibility tree.
