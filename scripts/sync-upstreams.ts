@@ -344,7 +344,7 @@ function syncConvex(checkout: Checkout): string[] {
     );
   }
 
-  requireReferences(target, "convex", ["convex-expert", "convex-crons", "convex-design", "convex-auth", "convex-authz", "convex-migrate", "convex-test", "convex-reviewer", "convex-docs"]
+  requireReferences(target, "convex", ["convex-deploy-guard", "convex-expert", "convex-crons", "convex-design", "convex-auth", "convex-authz", "convex-migrate", "convex-test", "convex-reviewer", "convex-docs"]
     .map((name) => `references/${name}.md`));
   const metadata = frontmatter(
     "convex",

@@ -81,8 +81,9 @@ function claudeSignIn(): Record<string, string> {
 function secretFromShellFile(name: string): string | undefined {
   const path = resolve(home, ".config/local/secrets.zsh");
   if (!existsSync(path)) return undefined;
-  const match = readFileSync(path, "utf8").match(new RegExp(`^(?:export\\s+)?${name}=(.*)$`, "m"));
-  const value = match?.[1].trim().replace(/^(["'])(.*)\1$/, "$2");
+  // A quoted or a plain value, followed by an optional `# comment`.
+  const match = readFileSync(path, "utf8").match(new RegExp(`^(?:export\\s+)?${name}=(?:"([^"]*)"|'([^']*)'|([^\\s#]*))\\s*(?:#.*)?$`, "m"));
+  const value = match && (match[1] ?? match[2] ?? match[3]);
   return value && !value.includes("$") ? value : undefined;
 }
 
@@ -113,8 +114,10 @@ async function proxyModels(url: string, headers: Record<string, string>): Promis
   return new Set((body.data ?? []).map((entry) => entry.id));
 }
 
-const claudeAuth = claudeSignIn();
-const codexAuth = codexProxy();
+// Only the selected CLIs need a proxy sign-in, so a missing Codex key does not stop a Claude-only run.
+const uses = (cli: "claude" | "codex") => selectedModels.some((model) => models[model] === cli);
+const claudeAuth = uses("claude") ? claudeSignIn() : {};
+const codexAuth = uses("codex") ? codexProxy() : undefined;
 const claudeProxied = claudeAuth.ANTHROPIC_BASE_URL
   ? await proxyModels(`${claudeAuth.ANTHROPIC_BASE_URL.replace(/\/$/, "")}/v1/models`,
     { "x-api-key": claudeAuth.ANTHROPIC_AUTH_TOKEN, "anthropic-version": "2023-06-01" })
