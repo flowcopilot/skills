@@ -18,8 +18,10 @@ bun run bench:test
 
 `bun run bench:trigger` measures whether an agent loads a skill and which references and sections it reads. It does not run the task to the end. Each run copies the task fixture into a temporary folder, installs the bundles of the `all-bundles` condition into `.claude/skills` or `.agents/skills`, and starts the CLI without a session UI:
 
-- Claude Code: `claude -p --output-format stream-json --setting-sources project`, with a clean environment. User skills, `CLAUDE.md`, and the `env` block of the user settings do not load. The claude.ai login still applies.
-- Codex: `codex exec --json -s read-only`, with a temporary `HOME` and `CODEX_HOME` that holds only `auth.json`. User config, `AGENTS.md`, and user skills do not load.
+- Claude Code: `claude -p --output-format stream-json --setting-sources project`, with a clean environment. User skills, `CLAUDE.md`, and the `env` block of the user settings do not load. When that block sets `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`, only those two pass to the child. Otherwise the claude.ai login applies.
+- Codex: `codex exec --json -s read-only`, with a temporary `HOME` and `CODEX_HOME`. User config, `AGENTS.md`, and user skills do not load. When `~/.codex/config.toml` has a `[model_providers.cliproxyapi]` table, `CODEX_HOME` holds only that table, the run selects it with `-c model_provider="cliproxyapi"`, and the key named by its `env_key` passes in the child environment. The runner reads the key from the environment or from `~/.config/local/secrets.zsh`. Without that table, `CODEX_HOME` holds only `auth.json`.
+
+A proxy serves only some models. At start, the runner reads the model list of each configured proxy and prints, for each model, whether it runs through the proxy or the local login.
 
 The runner reads the event stream and stops the agent at the first action: an edit, a write, a web or MCP tool, or a shell command other than a read, a search, an environment probe, or a CLI guide command such as `agent-desktop skills get desktop`. It also stops after `--max-tools` tool calls (12) or `--timeout` seconds (150). Reads that started before the stop can finish within 8 seconds.
 

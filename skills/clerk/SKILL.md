@@ -31,6 +31,15 @@ Check `package.json` to determine the Clerk SDK version. This determines which p
 
 All skills are written for the current SDK. When something differs in Core 2, it's noted inline with `> **Core 2 ONLY (skip if current SDK):**` callouts. The exception is [clerk-custom-ui](references/clerk-custom-ui.md), which has separate `core-2/` and `core-3/` directories for custom flow hooks since those APIs are entirely different between versions.
 
+## Start here
+
+Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- Find the framework package in `package.json` and read its reference. `@clerk/react` or `@clerk/clerk-react`: [clerk-react-patterns](references/clerk-react-patterns.md). `@clerk/tanstack-react-start`: [clerk-tanstack-patterns](references/clerk-tanstack-patterns.md). `@clerk/expo` or `@clerk/clerk-expo`: [clerk-expo](references/clerk-expo.md).
+- Each framework reference has a table of topic files, such as `protected-routes.md` for a route guard. Read the topic file for the task too.
+- Webhooks: [clerk-webhooks](references/clerk-webhooks.md), then [frameworks](references/clerk-webhooks/frameworks.md) for the handler of the server framework.
+- Custom sign-in screens or appearance: [clerk-custom-ui](references/clerk-custom-ui.md). Organizations and roles: [clerk-orgs](references/clerk-orgs.md). Billing: [clerk-billing](references/clerk-billing.md). Auth tests: [clerk-testing](references/clerk-testing.md). Users from another auth provider: [clerk-migrate](references/clerk-migrate.md). A new Clerk setup: [clerk-setup](references/clerk-setup.md).
+
 ## Workflows
 
 ### Core

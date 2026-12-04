@@ -225,6 +225,17 @@ function workflowList(skills: SkillSource[], referencePrefix = "references") {
     .join("\n");
 }
 
+// Trigger runs showed that agents read SKILL.md and then wrote code without a reference.
+// A "Start here" section names the first reference for each kind of task, as agent-surf does.
+const startHereLead = "Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.";
+
+// A "Start here" link names an upstream file. Stop the sync when upstream renames or removes it.
+function requireReferences(target: string, bundle: string, paths: string[]) {
+  for (const path of paths) {
+    if (!existsSync(resolve(target, path))) throw new Error(`${bundle}: Start here links missing ${path}`);
+  }
+}
+
 function syncAx(checkout: Checkout): string[] {
   const sourceName = "ax-llm/ax";
   const target = resolve(repositoryRoot, "skills", "ax");
@@ -260,6 +271,8 @@ function syncAx(checkout: Checkout): string[] {
     (text) => text.replaceAll("__VERSION__", version),
   );
 
+  requireReferences(target, "ax", ["ax-signature", "ax-gen", "ax-ai", "ax-agent", "ax-mcp", "ax-refine", "ax-flow", "ax-gepa", "ax-agent-optimize", "ax-llm"]
+    .map((name) => `references/${name}.md`));
   const metadata = frontmatter(
     "ax",
     "Load this skill before you read or change code in a project whose package.json lists @ax-llm/ax. Covers signatures, structured generation, agents, model providers, MCP, flows, optimization, and refinement.",
@@ -270,6 +283,19 @@ function syncAx(checkout: Checkout): string[] {
   const body = `# Ax
 
 Use the installed \`@ax-llm/ax\` package and its types as the source of truth. Read only the references that match the task. A former \`ax-*\` skill name now refers to its file below. Do not expect separate Ax skills to be installed.
+
+## Start here
+
+${startHereLead}
+
+- Signature fields: types, value constraints, optional fields, string syntax, or the builder: [ax-signature](references/ax-signature.md).
+- Running a generator with \`ax()\`, \`forward()\`, streaming, or assertions: [ax-gen](references/ax-gen.md).
+- Providers and models: [ax-ai](references/ax-ai.md).
+- Agents and tools: [ax-agent](references/ax-agent.md). With MCP tools, also read [ax-mcp](references/ax-mcp.md).
+- Several candidates, best-of-N, or a reward or score function: [ax-refine](references/ax-refine.md).
+- Workflows of several steps: [ax-flow](references/ax-flow.md).
+- Prompt optimization: [ax-gepa](references/ax-gepa.md). Agent tuning and evaluation: [ax-agent-optimize](references/ax-agent-optimize.md).
+- No line above fits: [ax-llm](references/ax-llm.md), which maps every guide.
 
 ## Workflows
 
@@ -318,6 +344,8 @@ function syncConvex(checkout: Checkout): string[] {
     );
   }
 
+  requireReferences(target, "convex", ["convex-deploy-guard", "convex-expert", "convex-crons", "convex-design", "convex-auth", "convex-authz", "convex-migrate", "convex-test", "convex-reviewer", "convex-docs"]
+    .map((name) => `references/${name}.md`));
   const metadata = frontmatter(
     "convex",
     "Load this skill before you read or change code in a project that has a convex directory or whose package.json lists convex or @convex-dev packages. Covers schemas, queries, mutations, actions, indexes, crons, auth, components, migrations, and deployments.",
@@ -329,6 +357,19 @@ function syncConvex(checkout: Checkout): string[] {
 Use the target repository and installed package types as the source of truth. Read only the references that match the task. A former \`convex-*\` skill name now refers to its file below. Do not expect separate Convex skills to be installed.
 
 For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Ask for fresh approval before a production write. Use the target repository's package manager and existing scripts.
+
+## Start here
+
+${startHereLead}
+
+- Any change to code in \`convex/\`, such as a schema, an index, a query, a mutation, an action, or an HTTP endpoint: [convex-expert](references/convex-expert.md).
+- A cron or another scheduled job: [convex-crons](references/convex-crons.md), and convex-expert for the functions it calls.
+- A new backend or a large feature: [convex-design](references/convex-design.md).
+- Sign-in: [convex-auth](references/convex-auth.md). Access checks in existing functions: [convex-authz](references/convex-authz.md).
+- A schema change with a data backfill on a deployed app: [convex-migrate](references/convex-migrate.md).
+- Tests for Convex functions: [convex-test](references/convex-test.md).
+- A review before you ship: [convex-reviewer](references/convex-reviewer.md).
+- An API that you are not sure of for the installed version: [convex-docs](references/convex-docs.md).
 
 ## Workflows
 
@@ -1063,6 +1104,11 @@ function syncClerk(checkout: Checkout): string[] {
   const versionSection = rootSkill.body.match(/^## Version Detection\n[\s\S]*?(?=\n---\n)/m);
   if (!versionSection) throw new Error("Clerk router version section changed upstream");
   const excluded = clerkExcluded.map((name) => `\`${name}\``);
+  requireReferences(target, "clerk", [
+    ...["clerk-react-patterns", "clerk-tanstack-patterns", "clerk-expo", "clerk-webhooks", "clerk-custom-ui", "clerk-orgs", "clerk-billing", "clerk-testing", "clerk-migrate", "clerk-setup"]
+      .map((name) => `references/${name}.md`),
+    "references/clerk-webhooks/frameworks.md",
+  ]);
   const sections = Object.keys(clerkSections).map((section) => {
     const skills = selected.filter((skill) => skill.section === section);
     return `### ${section}\n\n${workflowList(skills)}`;
@@ -1078,6 +1124,15 @@ Detect the installed Clerk SDK version first, then read only the references that
 This bundle imports a subset of Clerk's skills. Not bundled: ${excluded.join(", ")}. When a reference points to one of these, use the current Clerk documentation for that framework instead.
 
 ${linkSkills(versionSection[0], "references/").trim()}
+
+## Start here
+
+${startHereLead}
+
+- Find the framework package in \`package.json\` and read its reference. \`@clerk/react\` or \`@clerk/clerk-react\`: [clerk-react-patterns](references/clerk-react-patterns.md). \`@clerk/tanstack-react-start\`: [clerk-tanstack-patterns](references/clerk-tanstack-patterns.md). \`@clerk/expo\` or \`@clerk/clerk-expo\`: [clerk-expo](references/clerk-expo.md).
+- Each framework reference has a table of topic files, such as \`protected-routes.md\` for a route guard. Read the topic file for the task too.
+- Webhooks: [clerk-webhooks](references/clerk-webhooks.md), then [frameworks](references/clerk-webhooks/frameworks.md) for the handler of the server framework.
+- Custom sign-in screens or appearance: [clerk-custom-ui](references/clerk-custom-ui.md). Organizations and roles: [clerk-orgs](references/clerk-orgs.md). Billing: [clerk-billing](references/clerk-billing.md). Auth tests: [clerk-testing](references/clerk-testing.md). Users from another auth provider: [clerk-migrate](references/clerk-migrate.md). A new Clerk setup: [clerk-setup](references/clerk-setup.md).
 
 ## Workflows
 

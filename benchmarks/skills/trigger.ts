@@ -66,6 +66,68 @@ function baseEnv(home: string): Record<string, string> {
   };
 }
 
+const home = process.env.HOME ?? "";
+
+// Proxy sign-in from the user's Claude settings. The rest of that `env` block stays out of the child.
+// Read from the file, not process.env, so this session's own gateway variables never reach the child.
+function claudeSignIn(): Record<string, string> {
+  const path = resolve(home, ".claude/settings.json");
+  if (!existsSync(path)) return {};
+  const { ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN } = JSON.parse(readFileSync(path, "utf8")).env ?? {};
+  if (typeof ANTHROPIC_BASE_URL !== "string" || typeof ANTHROPIC_AUTH_TOKEN !== "string") return {};
+  return { ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN };
+}
+
+function secretFromShellFile(name: string): string | undefined {
+  const path = resolve(home, ".config/local/secrets.zsh");
+  if (!existsSync(path)) return undefined;
+  // A quoted or a plain value, followed by an optional `# comment`.
+  const match = readFileSync(path, "utf8").match(new RegExp(`^(?:export\\s+)?${name}=(?:"([^"]*)"|'([^']*)'|([^\\s#]*))\\s*(?:#.*)?$`, "m"));
+  const value = match && (match[1] ?? match[2] ?? match[3]);
+  return value && !value.includes("$") ? value : undefined;
+}
+
+// The user's `cliproxyapi` Codex provider, without the rest of the user config.
+// The provider reads its key from `env_key`, so the key reaches the child through its env only.
+function codexProxy(): { config: string; env: Record<string, string>; baseUrl: string; key: string } | undefined {
+  const path = resolve(home, ".codex/config.toml");
+  if (!existsSync(path)) return undefined;
+  const provider = Bun.TOML.parse(readFileSync(path, "utf8")).model_providers?.cliproxyapi as Record<string, unknown> | undefined;
+  if (!provider) return undefined;
+  const envKey = provider.env_key;
+  if (typeof envKey !== "string") throw new Error("codex: model_providers.cliproxyapi has no env_key");
+  const key = process.env[envKey] ?? secretFromShellFile(envKey);
+  if (!key) throw new Error(`codex: ${envKey} is not set in the environment or in ~/.config/local/secrets.zsh`);
+  const lines = Object.entries(provider).map(([name, value]) => {
+    if (typeof value === "object") throw new Error(`codex: model_providers.cliproxyapi.${name} is a table, which the runner does not copy`);
+    return `${name} = ${JSON.stringify(value)}`;
+  });
+  if (typeof provider.base_url !== "string") throw new Error("codex: model_providers.cliproxyapi has no base_url");
+  return { config: `[model_providers.cliproxyapi]\n${lines.join("\n")}\n`, env: { [envKey]: key }, baseUrl: provider.base_url, key };
+}
+
+// The proxy serves only some models. A model it does not list uses the local login instead.
+async function proxyModels(url: string, headers: Record<string, string>): Promise<Set<string>> {
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(`the proxy model list returned HTTP ${response.status}`);
+  const body = await response.json() as { data?: { id: string }[] };
+  return new Set((body.data ?? []).map((entry) => entry.id));
+}
+
+// Only the selected CLIs need a proxy sign-in, so a missing Codex key does not stop a Claude-only run.
+const uses = (cli: "claude" | "codex") => selectedModels.some((model) => models[model] === cli);
+const claudeAuth = uses("claude") ? claudeSignIn() : {};
+const codexAuth = uses("codex") ? codexProxy() : undefined;
+const claudeProxied = claudeAuth.ANTHROPIC_BASE_URL
+  ? await proxyModels(`${claudeAuth.ANTHROPIC_BASE_URL.replace(/\/$/, "")}/v1/models`,
+    { "x-api-key": claudeAuth.ANTHROPIC_AUTH_TOKEN, "anthropic-version": "2023-06-01" })
+  : new Set<string>();
+const codexProxied = codexAuth
+  ? await proxyModels(`${codexAuth.baseUrl.replace(/\/$/, "")}/models`, { authorization: `Bearer ${codexAuth.key}` })
+  : new Set<string>();
+const viaProxy = (model: string) => (models[model] === "claude" ? claudeProxied : codexProxied).has(model);
+for (const model of selectedModels) console.log(`${model}: ${viaProxy(model) ? "proxy" : "local login"}`);
+
 function prepare(task: Task, cli: "claude" | "codex", root: string) {
   const workspace = resolve(root, "workspace");
   cpSync(resolve(benchRoot, task.fixture), workspace, { recursive: true });
@@ -79,21 +141,24 @@ function prepare(task: Task, cli: "claude" | "codex", root: string) {
 
 function command(task: Task, model: string, cli: "claude" | "codex", root: string, workspace: string) {
   if (cli === "claude") {
-    // Project settings only: no user skills, CLAUDE.md, or settings env. The claude.ai login still applies.
+    // Project settings only: no user skills, CLAUDE.md, or other settings env. Without the proxy sign-in, the claude.ai login applies.
     return {
       argv: ["claude", "-p", task.prompt, "--model", model, "--effort", effort, "--output-format", "stream-json", "--verbose",
         "--setting-sources", "project", "--no-session-persistence"],
-      env: baseEnv(process.env.HOME ?? ""),
+      env: { ...baseEnv(home), ...(viaProxy(model) ? claudeAuth : {}) },
     };
   }
-  // A temporary CODEX_HOME and HOME hide user config, AGENTS.md, and user skills. Only auth is copied.
+  // A temporary CODEX_HOME and HOME hide user config, AGENTS.md, and user skills. Only sign-in is copied.
   const codexHome = resolve(root, "codex-home");
   mkdirSync(codexHome, { recursive: true });
-  cpSync(resolve(process.env.HOME ?? "", ".codex/auth.json"), resolve(codexHome, "auth.json"));
+  const proxy = viaProxy(model) ? codexAuth : undefined;
+  if (proxy) writeFileSync(resolve(codexHome, "config.toml"), proxy.config);
+  else cpSync(resolve(home, ".codex/auth.json"), resolve(codexHome, "auth.json"));
   return {
-    argv: ["codex", "exec", "--json", "-m", model, "-c", `model_reasoning_effort=${effort}`, "-s", "read-only",
+    argv: ["codex", "exec", "--json", "-m", model, "-c", `model_reasoning_effort=${effort}`,
+      ...(proxy ? ["-c", `model_provider="cliproxyapi"`] : []), "-s", "read-only",
       "--skip-git-repo-check", "-C", workspace, task.prompt],
-    env: { ...baseEnv(resolve(root, "home")), CODEX_HOME: codexHome },
+    env: { ...baseEnv(resolve(root, "home")), CODEX_HOME: codexHome, ...proxy?.env },
   };
 }
 

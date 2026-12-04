@@ -96,6 +96,12 @@ Add the combined skill to the list in `README.md`. State what it covers and why 
 
 The GitHub workflow already stages `NOTICE.md`, `upstreams.json`, and the full `skills/` directory. A new source does not need another staging rule.
 
+### 6. Add benchmark tasks
+
+Add two tasks and their fixtures to `benchmarks/skills/tasks.jsonl`. Write each prompt as a user would, without the skill name. In `requiredReferences`, list the references that the task needs. In `allowedReferences`, list every reference that an agent may read for it.
+
+In `benchmarks/skills/config.json`, add the bundle to the `all-bundles` condition and the source to the `upstream-layout` condition. Then run the tasks as `benchmarks/skills/README.md` describes. A run that loads the bundle but skips the required references shows that the router needs a "Start here" line for that task.
+
 ## Generate and check
 
 Run:
