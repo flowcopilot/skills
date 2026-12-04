@@ -19,6 +19,8 @@ describe("read-only command classification", () => {
       "rg --files | sort | uniq",
       "git branch --show-current",
       "date -u",
+      // A brace list read ended Codex runs as an action before this case passed.
+      "cat .agents/skills/{react-native,design-engineering}/SKILL.md",
     ]) expect(isReadOnlyCommand(command)).toBe(true);
   });
 
@@ -39,6 +41,7 @@ describe("read-only command classification", () => {
       "sort -o sorted.txt input.txt",
       "date -s 2026-01-01",
       "git branch -D main",
+      "{ cat a.md; rm b.md; }",
     ]) expect(isReadOnlyCommand(command)).toBe(false);
   });
 

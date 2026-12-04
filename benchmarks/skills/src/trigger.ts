@@ -1,5 +1,6 @@
 import type { RecordValue, SuccessfulRead } from "./transcript";
 import { record } from "./transcript";
+import { braceList } from "./commands";
 
 export type Task = {
   id: string;
@@ -54,6 +55,11 @@ function shellCommands(script: string): string[][] | undefined {
       return;
     } else if (character === "&" && cleaned[index + 1] !== "&") {
       return;
+    } else if (character === "{" && braceList(cleaned, index)) {
+      // A brace list such as `{a,b}` stays part of its word, not a command group.
+      const end = braceList(cleaned, index)!.end;
+      word += cleaned.slice(index, end + 1);
+      index = end;
     } else if (/[;|&\n(){}]/.test(character)) {
       flush();
       if (cleaned[index + 1] === character) index++;
