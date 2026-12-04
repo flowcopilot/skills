@@ -14,6 +14,18 @@ metadata:
 
 Use the target project's installed versions and the user's task to select references. Read only the relevant workflow and its supporting files.
 
+## Start here
+
+Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- A gesture, or an error in a Gesture Handler callback: [gestures](references/software-mansion/react-native-best-practices/references/gestures/index.md).
+- A Reanimated animation: [animations](references/software-mansion/react-native-best-practices/references/animations/index.md).
+- Worklets, or work on another thread: [multithreading](references/software-mansion/react-native-best-practices/references/multithreading/index.md).
+- A long or slow list, or a screen that mounts too many rows: [lists](references/callstack/react-native-best-practices/references/js-lists-flatlist-flashlist.md).
+- Re-renders, startup time, memory, or bundle size: [Callstack's best practices](references/callstack/react-native-best-practices/index.md), then the file that its table names for the problem.
+- Navigation: [react-navigation](references/callstack/react-navigation/index.md). An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
+- On-device AI: [react-native-executorch](references/software-mansion/react-native-executorch/index.md).
+
 ## Choose a source
 
 - For animations, gestures, audio, rich text, JSI, and worklets, start with [Software Mansion's best practices](references/software-mansion/react-native-best-practices/index.md).

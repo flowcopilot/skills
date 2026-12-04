@@ -227,7 +227,7 @@ function workflowList(skills: SkillSource[], referencePrefix = "references") {
 
 // Trigger runs showed that agents read SKILL.md and then wrote code without a reference.
 // A "Start here" section names the first reference for each kind of task, as agent-surf does.
-const startHereLead = "Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.";
+const startHereLead = "Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.";
 
 // A "Start here" link names an upstream file. Stop the sync when upstream renames or removes it.
 function requireReferences(target: string, bundle: string, paths: string[]) {
@@ -507,6 +507,19 @@ function syncCloudflare(checkout: Checkout): string[] {
   const insertion = rootBody.indexOf("\n## Help the user find the right product");
   if (insertion < 0) throw new Error("Cloudflare router heading changed upstream");
   rootBody = `${rootBody.slice(0, insertion).trimEnd()}\n\n## Specialized workflows\n\n${workflowList(workflows)}${rootBody.slice(insertion)}`;
+  requireReferences(target, "cloudflare", ["references/d1/api.md", "references/queues/api.md", "references/d1/configuration.md", "references/d1/gotchas.md"]);
+  const cliHeading = rootBody.indexOf("## Choose the CLI");
+  if (cliHeading < 0) throw new Error("Cloudflare router heading changed upstream: Choose the CLI");
+  rootBody = `${rootBody.slice(0, cliHeading)}## Start here
+
+${startHereLead}
+
+- Code that uses a product binding or handler, such as a D1 query, a KV or R2 call, or a queue consumer: open the product folder under \`references/\` and read its \`api.md\`, such as [D1 API](references/d1/api.md) or [Queues API](references/queues/api.md). In the same folder, \`configuration.md\` covers bindings and config files, and \`gotchas.md\` covers errors and limits.
+- A product with its own workflow, such as Durable Objects or the Agents SDK: read its file in Specialized workflows below.
+- Commands, deployment, or a new project: read Choose the CLI below.
+- A choice between products: read What are you trying to build? below.
+
+${rootBody.slice(cliHeading)}`;
   const metadata = frontmatter(
     "cloudflare",
     "Load this skill before you read or change code in a Cloudflare Workers or Pages project, such as one with a wrangler config, a cloudflare.config.ts file, or a wrangler dependency, or when the task names a Cloudflare product. Covers Workers, Pages, D1, KV, R2, Queues, Durable Objects, the Agents SDK, Wrangler and the cf CLI, security, and networking.",
@@ -719,6 +732,14 @@ function syncReactNative(checkouts: Record<typeof reactNativeSources[number], Ch
     notices.push(`### ${label}\n\nImported from [${sourceName}](https://github.com/${sourceName}) revision \`${checkout.revision}\`, dated ${checkout.date}. ${name === "software-mansion" ? "The upstream plugin metadata declares MIT; the repository provides no standalone LICENSE file. Its declaration and author metadata are retained" : "The upstream MIT license and copyright notice are retained"} in \`skills/${bundle}/licenses/${licenseFile}\`.`);
   }
   const first = checkouts["software-mansion"];
+  const rnPractices = "references/software-mansion/react-native-best-practices/references";
+  const rnPerformance = "references/callstack/react-native-best-practices/references";
+  requireReferences(target, bundle, [
+    `${rnPractices}/gestures/index.md`, `${rnPractices}/animations/index.md`, `${rnPractices}/multithreading/index.md`,
+    `${rnPerformance}/js-lists-flatlist-flashlist.md`, "references/callstack/react-native-best-practices/index.md",
+    "references/callstack/react-navigation/index.md", "references/callstack/upgrading-react-native/index.md",
+    "references/software-mansion/react-native-executorch/index.md",
+  ]);
   writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you read or change code in a project whose package.json lists react-native. Covers crashes, slow screens and long lists, animations and gestures with Reanimated or Gesture Handler, on-device AI with ExecuTorch, native modules, navigation, and upgrades.",
     "software-mansion-labs/skills", first.revision,
@@ -726,6 +747,18 @@ function syncReactNative(checkouts: Record<typeof reactNativeSources[number], Ch
     `# React Native
 
 Use the target project's installed versions and the user's task to select references. Read only the relevant workflow and its supporting files.
+
+## Start here
+
+${startHereLead}
+
+- A gesture, or an error in a Gesture Handler callback: [gestures](${rnPractices}/gestures/index.md).
+- A Reanimated animation: [animations](${rnPractices}/animations/index.md).
+- Worklets, or work on another thread: [multithreading](${rnPractices}/multithreading/index.md).
+- A long or slow list, or a screen that mounts too many rows: [lists](${rnPerformance}/js-lists-flatlist-flashlist.md).
+- Re-renders, startup time, memory, or bundle size: [Callstack's best practices](references/callstack/react-native-best-practices/index.md), then the file that its table names for the problem.
+- Navigation: [react-navigation](references/callstack/react-navigation/index.md). An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
+- On-device AI: [react-native-executorch](references/software-mansion/react-native-executorch/index.md).
 
 ## Choose a source
 
@@ -782,6 +815,14 @@ function syncDesignEngineering(checkouts: Record<typeof designEngineeringSources
     notices.push(`### ${label}\n\nImported from [${sourceName}](https://github.com/${sourceName}) revision \`${checkout.revision}\`, dated ${checkout.date}. The upstream MIT license and copyright notice are retained in \`skills/${bundle}/licenses/${licenseFile}\`.`);
   }
   const first = checkouts["emil-kowalski"];
+  const emil = "references/emil-kowalski";
+  const jakub = "references/jakub-krehel";
+  requireReferences(target, bundle, [
+    `${emil}/ask-sonner/index.md`, `${jakub}/better-accessibility/index.md`, `${jakub}/better-accessibility/forms.md`,
+    `${emil}/animate-expo/index.md`, `${emil}/animate/index.md`, `${jakub}/better-typography/index.md`,
+    `${jakub}/better-colors/index.md`, `${jakub}/better-layout/index.md`, `${jakub}/better-writing/index.md`,
+    `${jakub}/better-interface/index.md`,
+  ]);
   writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you build, change, or review UI components in a web or React Native app. Covers forms and accessibility, toasts and notifications, animation and motion, typography, color, layout, and product copy.",
     "emilkowalski/skills", first.revision,
@@ -789,6 +830,17 @@ function syncDesignEngineering(checkouts: Record<typeof designEngineeringSources
     `# Design Engineering
 
 Use the target project's stack, design tokens, and installed libraries to select references. Read only the relevant workflow and its supporting files.
+
+## Start here
+
+${startHereLead}
+
+- Toasts or notifications with Sonner: [ask-sonner](${emil}/ask-sonner/index.md).
+- Forms, labels, focus, keyboard use, or screen readers: [better-accessibility](${jakub}/better-accessibility/index.md), then the topic file that it names, such as [forms](${jakub}/better-accessibility/forms.md) for a form.
+- Animation in React Native or Expo: [animate-expo](${emil}/animate-expo/index.md). Animation on the web: [animate](${emil}/animate/index.md).
+- Typography, color, or layout: [better-typography](${jakub}/better-typography/index.md), [better-colors](${jakub}/better-colors/index.md), or [better-layout](${jakub}/better-layout/index.md).
+- Product copy: [better-writing](${jakub}/better-writing/index.md).
+- A review of a whole interface: [better-interface](${jakub}/better-interface/index.md).
 
 ## Choose a source
 

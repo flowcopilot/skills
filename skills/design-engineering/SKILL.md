@@ -14,6 +14,17 @@ metadata:
 
 Use the target project's stack, design tokens, and installed libraries to select references. Read only the relevant workflow and its supporting files.
 
+## Start here
+
+Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- Toasts or notifications with Sonner: [ask-sonner](references/emil-kowalski/ask-sonner/index.md).
+- Forms, labels, focus, keyboard use, or screen readers: [better-accessibility](references/jakub-krehel/better-accessibility/index.md), then the topic file that it names, such as [forms](references/jakub-krehel/better-accessibility/forms.md) for a form.
+- Animation in React Native or Expo: [animate-expo](references/emil-kowalski/animate-expo/index.md). Animation on the web: [animate](references/emil-kowalski/animate/index.md).
+- Typography, color, or layout: [better-typography](references/jakub-krehel/better-typography/index.md), [better-colors](references/jakub-krehel/better-colors/index.md), or [better-layout](references/jakub-krehel/better-layout/index.md).
+- Product copy: [better-writing](references/jakub-krehel/better-writing/index.md).
+- A review of a whole interface: [better-interface](references/jakub-krehel/better-interface/index.md).
+
 ## Choose a source
 
 - For motion in Expo, choreography of many elements, gestures, and animation performance, use Emil Kowalski's workflows, such as `animate-expo`, `choreograph`, `gestures`, and `animation-performance`. [emil-design-eng](references/emil-kowalski/emil-design-eng/index.md) holds the shared philosophy.

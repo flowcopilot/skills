@@ -33,7 +33,7 @@ All skills are written for the current SDK. When something differs in Core 2, it
 
 ## Start here
 
-Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
+Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
 
 - Find the framework package in `package.json` and read its reference. `@clerk/react` or `@clerk/clerk-react`: [clerk-react-patterns](references/clerk-react-patterns.md). `@clerk/tanstack-react-start`: [clerk-tanstack-patterns](references/clerk-tanstack-patterns.md). `@clerk/expo` or `@clerk/clerk-expo`: [clerk-expo](references/clerk-expo.md).
 - Each framework reference has a table of topic files, such as `protected-routes.md` for a route guard. Read the topic file for the task too.

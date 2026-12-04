@@ -15,6 +15,15 @@ Start with the user's goal. Choose the Cloudflare products that fit, then read o
 
 Retrieve current Cloudflare documentation before you state limits, prices, API fields, compatibility requirements, or security settings. The target repository's installed types and Wrangler schema define its pinned behavior.
 
+## Start here
+
+Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
+
+- Code that uses a product binding or handler, such as a D1 query, a KV or R2 call, or a queue consumer: open the product folder under `references/` and read its `api.md`, such as [D1 API](references/d1/api.md) or [Queues API](references/queues/api.md). In the same folder, `configuration.md` covers bindings and config files, and `gotchas.md` covers errors and limits.
+- A product with its own workflow, such as Durable Objects or the Agents SDK: read its file in Specialized workflows below.
+- Commands, deployment, or a new project: read Choose the CLI below.
+- A choice between products: read What are you trying to build? below.
+
 ## Choose the CLI
 
 Use the Cloudflare CLI (`cf`) unless the project already uses Wrangler or the user asks for Wrangler.
