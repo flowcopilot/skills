@@ -31,7 +31,7 @@ jobs:
           bun run check
           bun run check:reach
           bun test benchmarks/skills
-          uv run --script scripts/validate.py
+          uv run --managed-python --script scripts/validate.py
           lychee --offline --no-progress './**/*.md'
 
       - name: Check that skills match their pinned upstream revisions

@@ -40,7 +40,7 @@ jobs:
       - name: Check generated files
         run: |
           bun run check
-          uv run --script scripts/validate.py
+          uv run --managed-python --script scripts/validate.py
           lychee --offline --no-progress './**/*.md'
           git diff --check
 

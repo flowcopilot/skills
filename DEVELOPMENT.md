@@ -8,7 +8,7 @@ Do not edit generated files under `skills/` by hand. Change `scripts/sync-upstre
 
 - Git
 - [Bun](https://bun.sh/)
-- Node.js 26.13.1 for bundled Node scripts, pinned in `mise.toml`
+- Node.js 26.14.0 for bundled Node scripts, pinned in `mise.toml`
 - [uv](https://docs.astral.sh/uv/) with Python 3.11 or later
 - `actionlint` for GitHub Actions checks
 
@@ -103,7 +103,7 @@ Run:
 ```sh
 bun run sync
 bun run check
-uv run --script scripts/validate.py
+uv run --managed-python --script scripts/validate.py
 git diff --check
 actionlint .github/workflows/*.yml
 ```
@@ -200,7 +200,7 @@ The upstream LICENSE is MIT. The sync checks the GitHub copyright line and copie
 
 ## Repository validation
 
-Run `bun run check` and `uv run --script scripts/validate.py` to run every validation layer without fetching or regenerating skill sources. The Python script declares its pinned dependencies. `uv` installs them when it runs the script.
+Run `bun run check` and `uv run --managed-python --script scripts/validate.py` to run every validation layer without fetching or regenerating skill sources. The Python script declares its pinned dependencies. `uv` installs them when it runs the script.
 
 The reference implementation is pinned to an exact `agentskills/agentskills` commit. `scripts/validate.py` calls `skills_ref.validate` for each bundle, then checks optional field types against the published specification. It reports all bundle errors and returns a nonzero exit code on failure, including an empty skill collection or a missing root entry file.
 
