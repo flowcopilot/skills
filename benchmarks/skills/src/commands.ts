@@ -9,6 +9,15 @@ export function braceList(text: string, start: number): { parts: string[]; end: 
   return match ? { parts: match[1].split(","), end: start + match[0].length - 1 } : undefined;
 }
 
+// The words that bash makes from one word with brace lists, such as `-{a,b}` to `-a` and `-b`.
+export function expandBraces(word: string): string[] {
+  const start = word.indexOf("{");
+  const list = start < 0 ? undefined : braceList(word, start);
+  if (!list) return [word];
+  const rest = expandBraces(word.slice(list.end + 1));
+  return list.parts.flatMap((part) => rest.map((tail) => word.slice(0, start) + part + tail));
+}
+
 function tokenize(command: string): Token[] | undefined {
   const tokens: Token[] = [];
   // A word has one value, or one value for each part of a brace list.

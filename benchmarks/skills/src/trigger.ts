@@ -1,6 +1,6 @@
 import type { RecordValue, SuccessfulRead } from "./transcript";
 import { record } from "./transcript";
-import { braceList } from "./commands";
+import { braceList, expandBraces } from "./commands";
 
 export type Task = {
   id: string;
@@ -89,7 +89,7 @@ function isGuide(words: string[]): boolean {
 
 export function isReadOnlyCommand(command: string): boolean {
   const commands = shellCommands(unwrapShell(command));
-  return !!commands?.length && commands.every((words) => {
+  return !!commands?.length && commands.map((words) => words.flatMap(expandBraces)).every((words) => {
     const program = words[0].split("/").pop()!;
     if (isGuide(words)) return true;
     const cli = (words[0] === "npx" ? words.slice(words[1] === "-y" ? 2 : 1) : words);

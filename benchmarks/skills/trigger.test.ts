@@ -42,6 +42,8 @@ describe("read-only command classification", () => {
       "date -s 2026-01-01",
       "git branch -D main",
       "{ cat a.md; rm b.md; }",
+      // Bash expands the list to `-delete -print`, so the find guard must see -delete.
+      "find . {-delete,-print}",
     ]) expect(isReadOnlyCommand(command)).toBe(false);
   });
 
