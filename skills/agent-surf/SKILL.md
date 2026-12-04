@@ -45,8 +45,6 @@ Use [jev-desktop](references/agent-desktop/jev-desktop/index.md) only when the u
 
 An upstream skill name, such as `core` or `ios-simulator`, means its index.md reference in the same source directory. Both agent-browser and agent-device have a `dogfood` skill. Use the one for the surface under test. Relative paths stay relative to the imported file.
 
-This bundle imports `skill-data/` from agent-browser and `skills/` from agent-device and agent-desktop. The agent-browser discovery stub, plugin metadata, and agent UI metadata are not included.
-
 ## agent-browser
 
 - [agentcore](references/agent-browser/agentcore/index.md): Run agent-browser on AWS Bedrock AgentCore cloud browsers.
