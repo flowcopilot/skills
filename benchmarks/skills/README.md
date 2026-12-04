@@ -31,7 +31,7 @@ The transcript parsers then list the reads. A read also counts when its command 
 bun run bench:trigger --tasks 'agent-surf-*,typescript-unique-values' --repeats 3 --concurrency 5
 ```
 
-Options: `--models` (comma-separated: `claude-haiku-5-5`, `claude-sonnet-5-5`, `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.1-sol`), `--tasks` (IDs, a trailing `*` matches a prefix), `--repeats`, `--concurrency`, `--effort` (default `low`), `--bundles`, `--max-tools`, `--timeout`, and `--out`. Results go to `results/`, which Git ignores: `runs.jsonl`, `summary.md`, and one transcript for each run.
+Options: `--models` (comma-separated: `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6.2-astra`), `--tasks` (IDs, a trailing `*` matches a prefix), `--repeats`, `--concurrency`, `--effort` (default `low`), `--bundles`, `--max-tools`, `--timeout`, and `--out`. Results go to `results/`, which Git ignores: `runs.jsonl`, `summary.md`, and one transcript for each run.
 
 ## agent-surf trigger results
 

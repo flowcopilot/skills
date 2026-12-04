@@ -16,9 +16,12 @@ const repositoryRoot = resolve(benchRoot, "../..");
 const models: Record<string, "claude" | "codex"> = {
   "claude-haiku-5-5": "claude",
   "claude-sonnet-5-5": "claude",
+  "claude-opus-5-5": "claude",
   "gpt-6-luna": "codex",
   "gpt-6.1-terra": "codex",
   "gpt-6.1-sol": "codex",
+  "gpt-6.2-sol": "codex",
+  "gpt-6.2-astra": "codex",
 };
 
 function option(name: string, fallback: string): string {
