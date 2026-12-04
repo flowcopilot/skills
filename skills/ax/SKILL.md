@@ -16,7 +16,7 @@ Use the installed `@ax-llm/ax` package and its types as the source of truth. Rea
 
 ## Start here
 
-Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
+Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
 
 - Signature fields: types, value constraints, optional fields, string syntax, or the builder: [ax-signature](references/ax-signature.md).
 - Running a generator with `ax()`, `forward()`, streaming, or assertions: [ax-gen](references/ax-gen.md).

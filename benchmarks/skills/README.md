@@ -50,7 +50,19 @@ The trigger runner ran the 6 agent-surf tasks and the 2 negative controls (`agen
 - v2 tells the agent to read the bundled reference first and to run `skills get` only when a command fails. It states that router paths are relative to the folder of `SKILL.md`. Its description adds "drive or script" and the `package.json` signal. Terra and Sol then loaded agent-surf for the Playwright test task.
 - v3 changes "script" to "write a shell script that drives one" and adds "Do not load it for Playwright, Cypress, Detox, or XCUITest test files."
 
-Haiku loaded agent-surf in 11 of 18 runs in v3. In the misses, it ran `xcrun simctl` or `curl`, or wrote the script, before it loaded a skill. When it loads the skill, it often joins a reference read and a command that needs approval in one shell call, which the runner cannot count when the call also contains `{` or `*`. With 3 repeats, a difference of 2 or 3 runs for one model is noise.
+Haiku loaded agent-surf in 11 of 18 runs in v3. In the misses, it ran `xcrun simctl` or `curl`, or wrote the script, before it loaded a skill. When it loads the skill, it often joins a reference read and a command that needs approval in one shell call, which the runner cannot count when the call also contains `*` or a `{ …; }` command group. The runner expands a brace list such as `{a,b}`. With 3 repeats, a difference of 2 or 3 runs for one model is noise.
+
+## Start here results
+
+The trigger runner ran the 6 cloudflare, react-native, and design-engineering tasks 3 times per model on December 4, 2026, with medium effort, `--timeout 300`, and all ten bundles installed. The models were Claude Code `claude-opus-5-5` and Codex `gpt-6.1-terra`, `gpt-6.2-sol`, and `gpt-6.2-astra`. "Before" is the routers at the previous main commit, and "After" adds a Start here section to the cloudflare, react-native, and design-engineering routers. Each cell shows required references read out of those required, counted only in runs that loaded the expected bundle and did not time out.
+
+| Bundle | Before | After |
+| --- | --- | --- |
+| cloudflare | 3 of 22 (14%) | 11 of 14 (79%) |
+| react-native | 5 of 19 (26%) | 22 of 24 (92%) |
+| design-engineering | 23 of 30 (77%) | 28 of 36 (78%) |
+
+Loads of the expected bundle changed by up to 6 of 6 runs for one model and bundle between the two runs, with identical descriptions. Compare reads among loaded runs, not loads, across runs at medium effort.
 
 ## Task and check schema
 

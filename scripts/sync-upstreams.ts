@@ -227,7 +227,9 @@ function workflowList(skills: SkillSource[], referencePrefix = "references") {
 
 // Trigger runs showed that agents read SKILL.md and then wrote code without a reference.
 // A "Start here" section names the first reference for each kind of task, as agent-surf does.
-const startHereLead = "Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.";
+const startHereLead = "Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.";
+// For routers that also hold their own guidance, such as the Cloudflare product table, so the lead does not say that they only list references.
+const guideStartHereLead = "Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.";
 
 // A "Start here" link names an upstream file. Stop the sync when upstream renames or removes it.
 function requireReferences(target: string, bundle: string, paths: string[]) {
@@ -512,7 +514,7 @@ function syncCloudflare(checkout: Checkout): string[] {
   if (cliHeading < 0) throw new Error("Cloudflare router heading changed upstream: Choose the CLI");
   rootBody = `${rootBody.slice(0, cliHeading)}## Start here
 
-${startHereLead}
+${guideStartHereLead}
 
 - Code that uses a product binding or handler, such as a D1 query, a KV or R2 call, or a queue consumer: open the product folder under \`references/\` and read its \`api.md\`, such as [D1 API](references/d1/api.md) or [Queues API](references/queues/api.md). In the same folder, \`configuration.md\` covers bindings and config files, and \`gotchas.md\` covers errors and limits.
 - A product with its own workflow, such as Durable Objects or the Agents SDK: read its file in Specialized workflows below.
@@ -750,7 +752,7 @@ Use the target project's installed versions and the user's task to select refere
 
 ## Start here
 
-${startHereLead}
+${guideStartHereLead}
 
 - A gesture, or an error in a Gesture Handler callback: [gestures](${rnPractices}/gestures/index.md).
 - A Reanimated animation: [animations](${rnPractices}/animations/index.md).
@@ -833,7 +835,7 @@ Use the target project's stack, design tokens, and installed libraries to select
 
 ## Start here
 
-${startHereLead}
+${guideStartHereLead}
 
 - Toasts or notifications with Sonner: [ask-sonner](${emil}/ask-sonner/index.md).
 - Forms, labels, focus, keyboard use, or screen readers: [better-accessibility](${jakub}/better-accessibility/index.md), then the topic file that it names, such as [forms](${jakub}/better-accessibility/forms.md) for a form.

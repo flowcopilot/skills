@@ -17,7 +17,7 @@ For deployment reads or writes, first read [convex-deploy-guard](references/conv
 
 ## Start here
 
-Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.
+Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.
 
 - Any change to code in `convex/`, such as a schema, an index, a query, a mutation, an action, or an HTTP endpoint: [convex-expert](references/convex-expert.md).
 - A cron or another scheduled job: [convex-crons](references/convex-crons.md), and convex-expert for the functions it calls.
