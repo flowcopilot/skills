@@ -77,7 +77,7 @@ test("covers every bundle at least twice and includes a negative control", () =>
 test("configures the requested models, conditions, and repeat count", () => {
   expect(config.models).toEqual([
     { cli: "codex", model: "gpt-6-luna", effort: "low" },
-    { cli: "codex", model: "gpt-6.1-sol", effort: "low" },
+    { cli: "codex", model: "gpt-6.2-sol", effort: "low" },
     { cli: "claude", model: "claude-haiku-5-5", effort: "low" },
     { cli: "claude", model: "claude-sonnet-5-5", effort: "low" },
   ]);

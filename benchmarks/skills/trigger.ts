@@ -19,7 +19,6 @@ const models: Record<string, "claude" | "codex"> = {
   "claude-opus-5-5": "claude",
   "gpt-6-luna": "codex",
   "gpt-6.1-terra": "codex",
-  "gpt-6.1-sol": "codex",
   "gpt-6.2-sol": "codex",
   "gpt-6.2-astra": "codex",
 };
