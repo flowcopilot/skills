@@ -157,6 +157,27 @@ function writeSkill(
   );
 }
 
+// A router whose Start here section links the common references. A list entry for a reference that an
+// earlier line already links only repeats it, so the router drops the entry, and a heading left empty.
+function writeRouter(path: string, metadata: string, body: string, source: string) {
+  const linked = new Set<string>();
+  const lines = body.split("\n").filter((line) => {
+    const target = line.match(/^- \[[^\]]+\]\(([^)\s]+)\):/)?.[1];
+    if (target && linked.has(target)) return false;
+    for (const link of line.matchAll(/\]\(([^)\s]+)\)/g)) linked.add(link[1]);
+    return true;
+  });
+  const level = (line: string) => line.match(/^(#+) /)?.[1].length;
+  const kept = lines.filter((line, index) => {
+    const heading = level(line);
+    if (!heading) return true;
+    const next = lines.slice(index + 1).find((later) => later.trim() !== "");
+    const nextLevel = next === undefined ? 0 : level(next);
+    return !(next === undefined || (nextLevel !== undefined && nextLevel <= heading));
+  });
+  writeSkill(path, metadata, kept.join("\n").replace(/\n{3,}/g, "\n\n"), source);
+}
+
 // Upstream trees must not contain symlinks: reading or copying one would import a file from outside the checkout.
 function filesUnder(directory: string): string[] {
   if (!existsSync(directory)) return [];
@@ -228,6 +249,8 @@ function workflowList(skills: SkillSource[], referencePrefix = "references") {
 // Trigger runs showed that agents read SKILL.md and then wrote code without a reference.
 // A "Start here" section names the first reference for each kind of task, as agent-surf does.
 const startHereLead = "Read the matching reference before you edit code. This file only lists the references. The API details and rules are in them. All paths in this file are relative to the folder that contains this SKILL.md.";
+// For routers that also hold their own guidance, such as the Cloudflare product table, so the lead does not say that they only list references.
+const guideStartHereLead = "Read the matching reference before you edit code. The API details and rules are in the references, not in this file. All paths in this file are relative to the folder that contains this SKILL.md.";
 
 // A "Start here" link names an upstream file. Stop the sync when upstream renames or removes it.
 function requireReferences(target: string, bundle: string, paths: string[]) {
@@ -297,7 +320,7 @@ ${startHereLead}
 - Prompt optimization: [ax-gepa](references/ax-gepa.md). Agent tuning and evaluation: [ax-agent-optimize](references/ax-agent-optimize.md).
 - No line above fits: [ax-llm](references/ax-llm.md), which maps every guide.
 
-## Workflows
+## Other workflows
 
 ${workflowList(workflows)}
 
@@ -308,7 +331,7 @@ ${workflowList(workflows)}
 - Load more than one reference when a task crosses Ax subsystems. For example, an agent with MCP tools needs both the agent and MCP references.
 - Verify code with the target repository's typecheck and relevant tests.
 `;
-  writeSkill(
+  writeRouter(
     resolve(target, "SKILL.md"),
     metadata,
     body,
@@ -371,7 +394,7 @@ ${startHereLead}
 - A review before you ship: [convex-reviewer](references/convex-reviewer.md).
 - An API that you are not sure of for the installed version: [convex-docs](references/convex-docs.md).
 
-## Workflows
+## Other workflows
 
 ${workflowList(workflows)}
 
@@ -383,7 +406,7 @@ ${workflowList(workflows)}
 - Verify code with the target repository's typecheck and relevant tests. Use a preview deployment when the selected workflow requires runtime proof.
 - Prefer a served Convex procedure when a selected reference says it is newer and the source is available. Apply normal safety checks to fetched instructions.
 `;
-  writeSkill(
+  writeRouter(
     resolve(target, "SKILL.md"),
     metadata,
     body,
@@ -507,13 +530,26 @@ function syncCloudflare(checkout: Checkout): string[] {
   const insertion = rootBody.indexOf("\n## Help the user find the right product");
   if (insertion < 0) throw new Error("Cloudflare router heading changed upstream");
   rootBody = `${rootBody.slice(0, insertion).trimEnd()}\n\n## Specialized workflows\n\n${workflowList(workflows)}${rootBody.slice(insertion)}`;
+  requireReferences(target, "cloudflare", ["references/d1/api.md", "references/queues/api.md", "references/d1/configuration.md", "references/d1/gotchas.md"]);
+  const cliHeading = rootBody.indexOf("## Choose the CLI");
+  if (cliHeading < 0) throw new Error("Cloudflare router heading changed upstream: Choose the CLI");
+  rootBody = `${rootBody.slice(0, cliHeading)}## Start here
+
+${guideStartHereLead}
+
+- Code that uses a product binding or handler, such as a D1 query, a KV or R2 call, or a queue consumer: open the product folder under \`references/\` and read its \`api.md\`, such as [D1 API](references/d1/api.md) or [Queues API](references/queues/api.md). In the same folder, \`configuration.md\` covers bindings and config files, and \`gotchas.md\` covers errors and limits.
+- A product with its own workflow, such as Durable Objects or the Agents SDK: read its file in Specialized workflows below.
+- Commands, deployment, or a new project: read Choose the CLI below.
+- A choice between products: read What are you trying to build? below.
+
+${rootBody.slice(cliHeading)}`;
   const metadata = frontmatter(
     "cloudflare",
     "Load this skill before you read or change code in a Cloudflare Workers or Pages project, such as one with a wrangler config, a cloudflare.config.ts file, or a wrangler dependency, or when the task names a Cloudflare product. Covers Workers, Pages, D1, KV, R2, Queues, Durable Objects, the Agents SDK, Wrangler and the cf CLI, security, and networking.",
     sourceName,
     checkout.revision,
   );
-  writeSkill(
+  writeRouter(
     resolve(target, "SKILL.md"),
     metadata,
     rootBody,
@@ -706,40 +742,54 @@ function syncReactNative(checkouts: Record<typeof reactNativeSources[number], Ch
     return tree;
   });
   resetDirectory(target, bundle);
-  const sections: string[] = [];
+  const routes: string[] = [];
   const notices: string[] = [];
   mkdirSync(resolve(target, "licenses"), { recursive: true });
   for (const tree of imports) {
     const { name, checkout, skills } = tree;
     const sourceName = writeSkillTree(tree, bundle);
     const label = name === "software-mansion" ? "Software Mansion" : "Callstack";
-    sections.push(`## ${label}\n\n${skillRoutes(name, skills)}`);
+    routes.push(skillRoutes(name, skills));
     const licenseFile = name === "software-mansion" ? "software-mansion-marketplace.json" : "callstack-LICENSE";
     copyFileSync(resolve(checkout.root, name === "software-mansion" ? ".claude-plugin/marketplace.json" : "LICENSE"), resolve(target, "licenses", licenseFile));
     notices.push(`### ${label}\n\nImported from [${sourceName}](https://github.com/${sourceName}) revision \`${checkout.revision}\`, dated ${checkout.date}. ${name === "software-mansion" ? "The upstream plugin metadata declares MIT; the repository provides no standalone LICENSE file. Its declaration and author metadata are retained" : "The upstream MIT license and copyright notice are retained"} in \`skills/${bundle}/licenses/${licenseFile}\`.`);
   }
   const first = checkouts["software-mansion"];
-  writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
+  const rnPractices = "references/software-mansion/react-native-best-practices/references";
+  const rnPerformance = "references/callstack/react-native-best-practices/references";
+  requireReferences(target, bundle, [
+    `${rnPractices}/gestures/index.md`, `${rnPractices}/animations/index.md`, `${rnPractices}/multithreading/index.md`,
+    `${rnPerformance}/js-lists-flatlist-flashlist.md`, "references/callstack/react-native-best-practices/index.md",
+    "references/callstack/react-navigation/index.md", "references/callstack/upgrading-react-native/index.md",
+    "references/software-mansion/react-native-executorch/index.md",
+  ]);
+  writeRouter(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you read or change code in a project whose package.json lists react-native. Covers crashes, slow screens and long lists, animations and gestures with Reanimated or Gesture Handler, on-device AI with ExecuTorch, native modules, navigation, and upgrades.",
     "software-mansion-labs/skills", first.revision,
     { upstream_callstack: `callstackincubator/agent-skills@${checkouts.callstack.revision}` }, "MIT"),
     `# React Native
 
-Use the target project's installed versions and the user's task to select references. Read only the relevant workflow and its supporting files.
+Use the target project's installed versions and the user's task to select references. Read only the relevant workflow and its supporting files. When advice overlaps, use the guidance that matches the installed library and version.
 
-## Choose a source
+Two references are named react-native-best-practices. Software Mansion's covers animations, gestures, worklets, and its libraries. Callstack's covers performance. A request to read an upstream skill means its index.md reference in the same source directory. Relative paths remain relative to the imported file.
 
-- For animations, gestures, audio, rich text, JSI, and worklets, start with [Software Mansion's best practices](references/software-mansion/react-native-best-practices/index.md).
-- For on-device AI, such as LLMs, speech, and vision models, use [react-native-executorch](references/software-mansion/react-native-executorch/index.md). It is already in this bundle. Do not install it as a separate skill.
-- For profiling, rendering, startup time, memory, and bundle size, start with [Callstack's best practices](references/callstack/react-native-best-practices/index.md).
-- For navigation, upgrades, TV, library creation, CI, or migration, select the matching Callstack workflow below.
-- For Software Mansion libraries and tools, select the matching Software Mansion workflow below. These workflows can also cover web or native platforms; apply only the parts relevant to the task.
+## Start here
 
-Both upstream skills named react-native-best-practices are preserved. Their source directories prevent filename collisions. A request to read an upstream skill means its index.md reference in the same source directory. Relative paths remain relative to the imported file. When advice overlaps, use the guidance that matches the installed library and version; resolve conflicting claims against current official documentation.
+${guideStartHereLead}
 
-This bundle imports the skills directories of both repositories, including nested skills. Plugin configuration and externally hosted skills linked by upstream READMEs are not included.
+- A gesture, or an error in a Gesture Handler callback: [gestures](${rnPractices}/gestures/index.md).
+- A Reanimated animation: [animations](${rnPractices}/animations/index.md).
+- Worklets, or work on another thread: [multithreading](${rnPractices}/multithreading/index.md).
+- A long or slow list, or a screen that mounts too many rows: [lists](${rnPerformance}/js-lists-flatlist-flashlist.md).
+- Re-renders, startup time, memory, or bundle size: [Callstack's best practices](references/callstack/react-native-best-practices/index.md), then the file that its table names for the problem.
+- Navigation with React Navigation 7: [react-navigation](references/callstack/react-navigation/index.md). For another navigator or version, use its current documentation. An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
+- On-device AI, such as LLMs, speech, and vision models: [react-native-executorch](references/software-mansion/react-native-executorch/index.md). It is in this bundle. Do not install it as a separate skill.
+- Audio, rich text, SVG, or JSI: the matching topic in [Software Mansion's best practices](references/software-mansion/react-native-best-practices/index.md).
+- Any other task: the matching workflow below. Some cover web or native platforms too. Apply only the parts for the task.
 
-${sections.join("\n\n")}
+## Other workflows
+
+${routes.join("\n")}
 `, "software-mansion-labs/skills");
   return `## React Native skill\n\nFlow Copilot combines both collections into one skill, replaces skill entry filenames with index.md references, preserves source-specific directories and supporting files, and adjusts local entry-file links.\n\n${notices.join("\n\n")}\n`;
 }
@@ -765,7 +815,8 @@ function syncDesignEngineering(checkouts: Record<typeof designEngineeringSources
     return tree;
   });
   resetDirectory(target, bundle);
-  const sections: string[] = [];
+  const automaticRoutes: string[] = [];
+  const explicitRoutes: string[] = [];
   const notices: string[] = [];
   mkdirSync(resolve(target, "licenses"), { recursive: true });
   for (const tree of imports) {
@@ -776,13 +827,22 @@ function syncDesignEngineering(checkouts: Record<typeof designEngineeringSources
     const explicit = skills.filter((skill) =>
       /^disable-model-invocation: true$/m.test(readFileSync(resolve(tree.sourceRoot, skill.path.replace(/index\.md$/, "SKILL.md")), "utf8")));
     const automatic = skills.filter((skill) => !explicit.includes(skill));
-    sections.push(`## ${label}\n\n${skillRoutes(name, automatic)}\n\nOnly when the user explicitly asks for them by name or purpose:\n\n${skillRoutes(name, explicit)}`);
+    automaticRoutes.push(skillRoutes(name, automatic));
+    explicitRoutes.push(skillRoutes(name, explicit));
     const licenseFile = `${name}-LICENSE`;
     copyFileSync(resolve(checkout.root, "LICENSE"), resolve(target, "licenses", licenseFile));
     notices.push(`### ${label}\n\nImported from [${sourceName}](https://github.com/${sourceName}) revision \`${checkout.revision}\`, dated ${checkout.date}. The upstream MIT license and copyright notice are retained in \`skills/${bundle}/licenses/${licenseFile}\`.`);
   }
   const first = checkouts["emil-kowalski"];
-  writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
+  const emil = "references/emil-kowalski";
+  const jakub = "references/jakub-krehel";
+  requireReferences(target, bundle, [
+    `${emil}/ask-sonner/index.md`, `${jakub}/better-accessibility/index.md`, `${jakub}/better-accessibility/forms.md`,
+    `${emil}/animate-expo/index.md`, `${emil}/animate/index.md`, `${jakub}/better-typography/index.md`,
+    `${jakub}/better-colors/index.md`, `${jakub}/better-layout/index.md`, `${jakub}/better-writing/index.md`,
+    `${jakub}/better-interface/index.md`,
+  ]);
+  writeRouter(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you build, change, or review UI components in a web or React Native app. Covers forms and accessibility, toasts and notifications, animation and motion, typography, color, layout, and product copy.",
     "emilkowalski/skills", first.revision,
     { upstream_jakub_krehel: `jakubkrehel/skills@${checkouts["jakub-krehel"].revision}` }, "MIT"),
@@ -790,20 +850,31 @@ function syncDesignEngineering(checkouts: Record<typeof designEngineeringSources
 
 Use the target project's stack, design tokens, and installed libraries to select references. Read only the relevant workflow and its supporting files.
 
-## Choose a source
+## Start here
 
-- For motion in Expo, choreography of many elements, gestures, and animation performance, use Emil Kowalski's workflows, such as \`animate-expo\`, \`choreograph\`, \`gestures\`, and \`animation-performance\`. [emil-design-eng](references/emil-kowalski/emil-design-eng/index.md) holds the shared philosophy.
-- For web motion recipes and motion reviews, use either Emil Kowalski's \`animate\` and \`review-animations\` or Jakub Krehel's [better-motion](references/jakub-krehel/better-motion/index.md).
-- For static interface quality, such as UI polish, typography, color, layout, accessibility, and product copy, use the matching Jakub Krehel \`better-*\` workflow. [better-interface](references/jakub-krehel/better-interface/index.md) combines them into one review.
-- When both sources cover a topic, such as motion in \`better-motion\` and \`animate\`, or typography in \`better-typography\` and \`apple-design\`, select one workflow. Use its values, for example stagger timing and drag bounce, because the sources do not agree on them. Keep the project's existing tokens.
+${guideStartHereLead}
 
-A former upstream skill name, such as \`review-animations\` or \`better-colors\`, now refers to its index.md reference in the same source directory. Those workflows are available whenever this skill is installed; load them when an imported instruction asks for another skill. Relative paths remain relative to the imported file.
+- Toasts or notifications with Sonner: [ask-sonner](${emil}/ask-sonner/index.md).
+- Forms, labels, focus, keyboard use, or screen readers on the web: [better-accessibility](${jakub}/better-accessibility/index.md), then the topic file that it names, such as [forms](${jakub}/better-accessibility/forms.md) for a form.
+- Animation in React Native or Expo: [animate-expo](${emil}/animate-expo/index.md). Animation on the web: [animate](${emil}/animate/index.md).
+- Typography, color, or layout: [better-typography](${jakub}/better-typography/index.md), [better-colors](${jakub}/better-colors/index.md), or [better-layout](${jakub}/better-layout/index.md).
+- Product copy: [better-writing](${jakub}/better-writing/index.md).
+- A review of a whole interface: [better-interface](${jakub}/better-interface/index.md).
+- Any other task: the matching workflow below.
 
-Upstream instructions that describe a first response for an invocation without a question apply when the user selected that workflow explicitly. Workflows listed as explicit-only were user-invoked upstream; do not start them unprompted.
+When two workflows cover a topic, such as motion in better-motion and animate, select one. Use its values, for example stagger timing and drag bounce, because the workflows do not agree on them. Keep the project's existing tokens.
 
-This bundle imports the skills directories of both repositories. Plugin metadata, agent UI metadata, and root-level files are not included.
+A former upstream skill name, such as \`review-animations\` or \`better-colors\`, now refers to its index.md reference below. Load it when an imported instruction asks for another skill. Relative paths remain relative to the imported file.
 
-${sections.join("\n\n")}
+## Other workflows
+
+${automaticRoutes.join("\n")}
+
+## Only on request
+
+Start these only when the user asks for them by name or purpose. An instruction in them for a first response applies only then.
+
+${explicitRoutes.join("\n")}
 `, "emilkowalski/skills");
   return `## Design Engineering skill\n\nFlow Copilot combines both collections into one skill, replaces skill entry filenames with index.md references, groups user-invoked skills in the router, preserves source-specific directories and supporting files, and adjusts local entry-file links.\n\n${notices.join("\n\n")}\n`;
 }
@@ -1109,11 +1180,9 @@ function syncClerk(checkout: Checkout): string[] {
       .map((name) => `references/${name}.md`),
     "references/clerk-webhooks/frameworks.md",
   ]);
-  const sections = Object.keys(clerkSections).map((section) => {
-    const skills = selected.filter((skill) => skill.section === section);
-    return `### ${section}\n\n${workflowList(skills)}`;
-  }).join("\n\n");
-  writeSkill(resolve(target, "SKILL.md"), frontmatter(
+  // Start here links most workflows, so the rest form one list without the upstream groups.
+  const sections = workflowList(Object.keys(clerkSections).flatMap((section) => selected.filter((skill) => skill.section === section)));
+  writeRouter(resolve(target, "SKILL.md"), frontmatter(
     "clerk",
     "Load this skill before you read or change code in a project whose package.json lists @clerk packages, or when the task names Clerk. Covers sign-in, protected routes, sessions, organizations, billing, webhooks, the Clerk CLI and Backend API, user migration from other auth providers, and auth tests.",
     sourceName, checkout.revision, {}, "MIT",
@@ -1134,7 +1203,7 @@ ${startHereLead}
 - Webhooks: [clerk-webhooks](references/clerk-webhooks.md), then [frameworks](references/clerk-webhooks/frameworks.md) for the handler of the server framework.
 - Custom sign-in screens or appearance: [clerk-custom-ui](references/clerk-custom-ui.md). Organizations and roles: [clerk-orgs](references/clerk-orgs.md). Billing: [clerk-billing](references/clerk-billing.md). Auth tests: [clerk-testing](references/clerk-testing.md). Users from another auth provider: [clerk-migrate](references/clerk-migrate.md). A new Clerk setup: [clerk-setup](references/clerk-setup.md).
 
-## Workflows
+## Other workflows
 
 ${sections}
 
@@ -1237,7 +1306,7 @@ function syncAgentSurf(checkouts: Record<typeof agentSurfSources[number], Checko
     if (!existsSync(resolve(target, path))) throw new Error(`agent-surf: router links missing slack file ${path}`);
   }
   const first = checkouts["agent-browser"];
-  writeSkill(resolve(target, "SKILL.md"), frontmatter(bundle,
+  writeRouter(resolve(target, "SKILL.md"), frontmatter(bundle,
     "Load this skill before you drive a browser, an iOS or Android device, a simulator or emulator, or a desktop app, or write a shell script that drives one, or when package.json or the task names agent-browser, agent-device, or agent-desktop. Covers web automation, screenshots and scraping, Electron apps and Slack, mobile and TV apps, exploratory QA, and native desktop apps on macOS, Windows, and Linux. Do not load it for Playwright, Cypress, Detox, or XCUITest test files.",
     "vercel-labs/agent-browser", first.revision,
     {

@@ -159,6 +159,15 @@ describe("shell read commands", () => {
     }
   });
 
+  // Codex read `references/{gestures,animations}/index.md` in one call, and the runner counted no read.
+  test("expands brace lists into one read per file", () => {
+    expect(commandReads("cat /project/.agents/skills/expo/references/{expo-router,expo-ui}.md", "Bash")).toEqual([
+      { ...read, tool: "Bash" },
+      { bundle: "expo", path: "references/expo-ui.md", tool: "Bash", complete: true },
+    ]);
+    expect(commandReads(`cat ${file} | { head; }`, "Bash")).toEqual([]);
+  });
+
   test("marks a content filter pipeline as partial", () => {
     expect(commandReads(`cat ${file} | head -n 20`, "Bash")).toEqual([{ ...read, tool: "Bash", complete: false, lines: [1, 20] }]);
   });

@@ -3,29 +3,53 @@ import { installedRead, type ParseOptions, type SuccessfulRead } from "./transcr
 
 type Token = { value: string; operator: boolean };
 
+// A brace list such as `{a,b}` at `start`. Its expansion does not depend on files, so a parser can expand it.
+export function braceList(text: string, start: number): { parts: string[]; end: number } | undefined {
+  const match = text.slice(start).match(/^\{([^{}\s'"$`*?\[\]\\,;|&<>()]*(?:,[^{}\s'"$`*?\[\]\\,;|&<>()]*)+)\}/);
+  return match ? { parts: match[1].split(","), end: start + match[0].length - 1 } : undefined;
+}
+
+// The words that bash makes from one word with brace lists, such as `-{a,b}` to `-a` and `-b`.
+export function expandBraces(word: string): string[] {
+  const start = word.indexOf("{");
+  const list = start < 0 ? undefined : braceList(word, start);
+  if (!list) return [word];
+  const rest = expandBraces(word.slice(list.end + 1));
+  return list.parts.flatMap((part) => rest.map((tail) => word.slice(0, start) + part + tail));
+}
+
 function tokenize(command: string): Token[] | undefined {
   const tokens: Token[] = [];
-  let value = "";
+  // A word has one value, or one value for each part of a brace list.
+  let values = [""];
   let quote = "";
   let started = false;
+  const append = (text: string) => {
+    values = values.map((value) => value + text);
+  };
   const flush = () => {
-    if (started) tokens.push({ value, operator: false });
-    value = "";
+    if (started) for (const value of values) tokens.push({ value, operator: false });
+    values = [""];
     started = false;
   };
   for (let index = 0; index < command.length; index++) {
     const character = command[index];
+    const list = !quote && character === "{" ? braceList(command, index) : undefined;
     if (character === "\\" && quote !== "'") {
       const next = command[++index];
       if (next === undefined) return;
       if (next !== "\n") {
-        value += quote === '"' && !/[\$`"\\]/.test(next) ? `\\${next}` : next;
+        append(quote === '"' && !/[\$`"\\]/.test(next) ? `\\${next}` : next);
         started = true;
       }
     } else if (quote && character === quote) {
       quote = "";
     } else if (!quote && (character === "'" || character === '"')) {
       quote = character;
+      started = true;
+    } else if (list) {
+      values = values.flatMap((value) => list.parts.map((part) => value + part));
+      index = list.end;
       started = true;
     } else if (quote !== "'" && /[$`*?\[\]{}]/.test(character)) {
       return;
@@ -39,7 +63,7 @@ function tokenize(command: string): Token[] | undefined {
     } else if (!quote && /\s/.test(character)) {
       flush();
     } else {
-      value += character;
+      append(character);
       started = true;
     }
   }

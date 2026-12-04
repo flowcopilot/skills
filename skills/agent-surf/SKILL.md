@@ -50,10 +50,7 @@ This bundle imports `skill-data/` from agent-browser and `skills/` from agent-de
 ## agent-browser
 
 - [agentcore](references/agent-browser/agentcore/index.md): Run agent-browser on AWS Bedrock AgentCore cloud browsers.
-- [core](references/agent-browser/core/index.md): Core agent-browser usage guide.
 - [derive-client](references/agent-browser/derive-client/index.md): Reverse-engineer a website's internal API by recording browser traffic into a HAR file, then generate a standalone client or CLI that calls the endpoints directly, with no browser needed after the first recording.
-- [dogfood](references/agent-browser/dogfood/index.md): Systematically explore and test a web application to find bugs, UX issues, and other problems.
-- [electron](references/agent-browser/electron/index.md): Automate Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify, etc.) using agent-browser via Chrome DevTools Protocol.
 - [modern-web-guidance](references/agent-browser/modern-web-guidance/index.md): Apply Chrome's Modern Web Guidance to frontend code, then verify the built page in a real browser with agent-browser.
 - [slack](references/agent-browser/slack/index.md): Interact with Slack workspaces using browser automation.
 - [vercel-sandbox](references/agent-browser/vercel-sandbox/index.md): Run agent-browser + Chrome inside Vercel Sandbox microVMs for browser automation from any Vercel-deployed app.
@@ -62,9 +59,7 @@ This bundle imports `skill-data/` from agent-browser and `skills/` from agent-de
 
 ## agent-device
 
-- [agent-device](references/agent-device/agent-device/index.md): Automates Apple-platform apps (iOS, tvOS, macOS), Android devices (including Android TV and Fire TV on Fire OS), HarmonyOS devices, and Amazon Vega OS TV apps in Vega Virtual Devices.
 - [android-emulator](references/agent-device/android-emulator/index.md): Verify and debug native, React Native, Expo, or Flutter apps on an Android Emulator with agent-device.
-- [dogfood](references/agent-device/dogfood/index.md): Systematically explore and test a mobile app on iOS/Android with agent-device to find bugs, UX issues, and other problems.
 - [ios-simulator](references/agent-device/ios-simulator/index.md): Verify and debug native, React Native, Expo, or Flutter apps on an iOS Simulator with agent-device.
 
 ## agent-desktop
@@ -73,5 +68,3 @@ This bundle imports `skill-data/` from agent-browser and `skills/` from agent-de
 - [agent-desktop-linux](references/agent-desktop/agent-desktop-linux/index.md): Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals.
 - [agent-desktop-macos](references/agent-desktop/agent-desktop-macos/index.md): macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.
 - [agent-desktop-windows](references/agent-desktop/agent-desktop-windows/index.md): Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.
-- [agent-desktop](references/agent-desktop/agent-desktop/index.md): Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop.
-- [jev-desktop](references/agent-desktop/jev-desktop/index.md): Drive a desktop application from one plain-language goal, or resolve one intent at a time, without ever reading the accessibility tree.
