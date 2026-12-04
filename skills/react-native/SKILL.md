@@ -25,7 +25,7 @@ Read the matching reference before you edit code. The API details and rules are 
 - Worklets, or work on another thread: [multithreading](references/software-mansion/react-native-best-practices/references/multithreading/index.md).
 - A long or slow list, or a screen that mounts too many rows: [lists](references/callstack/react-native-best-practices/references/js-lists-flatlist-flashlist.md).
 - Re-renders, startup time, memory, or bundle size: [Callstack's best practices](references/callstack/react-native-best-practices/index.md), then the file that its table names for the problem.
-- Navigation: [react-navigation](references/callstack/react-navigation/index.md). An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
+- Navigation with React Navigation 7: [react-navigation](references/callstack/react-navigation/index.md). For another navigator or version, use its current documentation. An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
 - On-device AI, such as LLMs, speech, and vision models: [react-native-executorch](references/software-mansion/react-native-executorch/index.md). It is in this bundle. Do not install it as a separate skill.
 - Audio, rich text, SVG, or JSI: the matching topic in [Software Mansion's best practices](references/software-mansion/react-native-best-practices/index.md).
 - Any other task: the matching workflow below. Some cover web or native platforms too. Apply only the parts for the task.

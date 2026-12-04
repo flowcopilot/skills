@@ -782,7 +782,7 @@ ${guideStartHereLead}
 - Worklets, or work on another thread: [multithreading](${rnPractices}/multithreading/index.md).
 - A long or slow list, or a screen that mounts too many rows: [lists](${rnPerformance}/js-lists-flatlist-flashlist.md).
 - Re-renders, startup time, memory, or bundle size: [Callstack's best practices](references/callstack/react-native-best-practices/index.md), then the file that its table names for the problem.
-- Navigation: [react-navigation](references/callstack/react-navigation/index.md). An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
+- Navigation with React Navigation 7: [react-navigation](references/callstack/react-navigation/index.md). For another navigator or version, use its current documentation. An upgrade: [upgrading-react-native](references/callstack/upgrading-react-native/index.md).
 - On-device AI, such as LLMs, speech, and vision models: [react-native-executorch](references/software-mansion/react-native-executorch/index.md). It is in this bundle. Do not install it as a separate skill.
 - Audio, rich text, SVG, or JSI: the matching topic in [Software Mansion's best practices](references/software-mansion/react-native-best-practices/index.md).
 - Any other task: the matching workflow below. Some cover web or native platforms too. Apply only the parts for the task.
@@ -855,7 +855,7 @@ Use the target project's stack, design tokens, and installed libraries to select
 ${guideStartHereLead}
 
 - Toasts or notifications with Sonner: [ask-sonner](${emil}/ask-sonner/index.md).
-- Forms, labels, focus, keyboard use, or screen readers: [better-accessibility](${jakub}/better-accessibility/index.md), then the topic file that it names, such as [forms](${jakub}/better-accessibility/forms.md) for a form.
+- Forms, labels, focus, keyboard use, or screen readers on the web: [better-accessibility](${jakub}/better-accessibility/index.md), then the topic file that it names, such as [forms](${jakub}/better-accessibility/forms.md) for a form.
 - Animation in React Native or Expo: [animate-expo](${emil}/animate-expo/index.md). Animation on the web: [animate](${emil}/animate/index.md).
 - Typography, color, or layout: [better-typography](${jakub}/better-typography/index.md), [better-colors](${jakub}/better-colors/index.md), or [better-layout](${jakub}/better-layout/index.md).
 - Product copy: [better-writing](${jakub}/better-writing/index.md).

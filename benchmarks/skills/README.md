@@ -54,15 +54,16 @@ Haiku loaded agent-surf in 11 of 18 runs in v3. In the misses, it ran `xcrun sim
 
 ## Start here results
 
-The trigger runner ran the 6 cloudflare, react-native, and design-engineering tasks 3 times per model on December 4, 2026, with medium effort, `--timeout 300`, and all ten bundles installed. The models were Claude Code `claude-opus-5-5` and Codex `gpt-6.1-terra`, `gpt-6.2-sol`, and `gpt-6.2-astra`. "Before" is the routers at the previous main commit, and "After" adds a Start here section to the cloudflare, react-native, and design-engineering routers. Each cell shows required references read out of those required, counted only in runs that loaded the expected bundle and did not time out.
+The trigger runner ran the 6 cloudflare, react-native, and design-engineering tasks 3 times per model on December 4, 2026, with medium effort, `--timeout 300`, and all ten bundles installed. The models were Claude Code `claude-opus-5-5` and Codex `gpt-6.1-terra`, `gpt-6.2-sol`, and `gpt-6.2-astra`. "Before" is the routers at the previous main commit, and "Start here" adds a Start here section to the cloudflare, react-native, and design-engineering routers. "Trimmed" also drops each router list entry that an earlier line links, and merges the vendor sections. Each cell shows required references read out of those required, counted only in runs that loaded the expected bundle and did not time out.
 
-| Bundle | Before | After |
-| --- | --- | --- |
-| cloudflare | 3 of 22 (14%) | 11 of 14 (79%) |
-| react-native | 5 of 19 (26%) | 22 of 24 (92%) |
-| design-engineering | 23 of 30 (77%) | 28 of 36 (78%) |
+| Bundle | Before | Start here | Trimmed |
+| --- | --- | --- | --- |
+| cloudflare | 3 of 22 (14%) | 11 of 14 (79%) | 18 of 24 (75%) |
+| react-native | 5 of 19 (26%) | 22 of 24 (92%) | 19 of 24 (79%) |
+| design-engineering | 23 of 30 (77%) | 28 of 36 (78%) | 35 of 36 (97%) |
+| agent-surf | not run | not run | 79 of 84 (94%) |
 
-Loads of the expected bundle changed by up to 6 of 6 runs for one model and bundle between the two runs, with identical descriptions. Compare reads among loaded runs, not loads, across runs at medium effort.
+In the trimmed run, 2 of the 5 react-native misses read the reference through a shell variable or a command that the runner cannot parse. Loads of the expected bundle changed by up to 6 of 6 runs for one model and bundle between two runs with identical descriptions. Compare reads among loaded runs, not loads, across runs at medium effort.
 
 ## Task and check schema
 
