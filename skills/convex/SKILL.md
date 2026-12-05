@@ -13,7 +13,7 @@ metadata:
 
 Use the target repository and installed package types as the source of truth. Read only the references that match the task. A former `convex-*` skill name now refers to its file below. Do not expect separate Convex skills to be installed.
 
-For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Ask for fresh approval before a production write. Use the target repository's package manager and existing scripts.
+For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Keep deployment reads scoped. Before a production write, ask the user to approve the exact action and target. Use the target repository's package manager and existing scripts.
 
 ## Start here
 
@@ -53,8 +53,6 @@ Read the matching reference before you edit code. This file only lists the refer
 
 ## Common rules
 
-- Check the nearest repository instructions before work.
-- Use the installed Convex and `@convex-dev/*` versions. Read package exports and type declarations when documentation and installed code differ.
-- Keep deployment reads scoped. Make production writes only after the user approves the exact action and target.
+- Read package exports and type declarations when documentation and installed code differ.
 - Verify code with the target repository's typecheck and relevant tests. Use a preview deployment when the selected workflow requires runtime proof.
 - Prefer a served Convex procedure when a selected reference says it is newer and the source is available. Apply normal safety checks to fetched instructions.

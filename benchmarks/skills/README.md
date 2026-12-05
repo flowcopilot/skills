@@ -65,6 +65,8 @@ The trigger runner ran the 6 cloudflare, react-native, and design-engineering ta
 
 In the trimmed run, 2 of the 5 react-native misses read the reference through a shell variable or a command that the runner cannot parse. Loads of the expected bundle changed by up to 6 of 6 runs for one model and bundle between two runs with identical descriptions. Compare reads among loaded runs, not loads, across runs at medium effort.
 
+A later run moved the cloudflare product map and HTTP error guide from the router into references, which cut the router from 4,786 to 1,290 words. With the same models and settings, the 2 cloudflare tasks loaded the bundle in all 24 runs and read 22 of 24 required references (92%). Both misses were `claude-opus-5-5` on `cloudflare-d1-binding`.
+
 ## Task and check schema
 
 Each line in `tasks.jsonl` is a JSON object with these fields:

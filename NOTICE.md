@@ -16,7 +16,7 @@ The imported revision is dated 2026-11-30. Flow Copilot combines the separate sk
 
 The files under `skills/cloudflare/` derive from [cloudflare/skills](https://github.com/cloudflare/skills) revision `2487fd59c1c1dea517350e38d0a80ec13e03ee30`, licensed under Apache License 2.0, retained in `skills/cloudflare/licenses/cloudflare-LICENSE`.
 
-The imported revision is dated 2026-12-02. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
+The imported revision is dated 2026-12-02. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, moves the router's product map and HTTP error guide into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
 
 ## Expo skill
 

@@ -322,13 +322,17 @@ ${startHereLead}
 
 ## Other workflows
 
-${workflowList(workflows)}
+${workflowList(workflows.map((skill) => ({
+    ...skill,
+    // Most Ax descriptions open with "This skill helps an LLM", which says nothing about the task.
+    description: skill.description.replace(/^This skill helps an LLM (\w)/, (_, first: string) => first.toUpperCase()),
+  })))}
 
 ## Common rules
 
 - Prefer the factory APIs used by the selected reference.
-- Match examples to the installed package version. Check package exports and type declarations when they differ from a reference.
-- Load more than one reference when a task crosses Ax subsystems. For example, an agent with MCP tools needs both the agent and MCP references.
+- Check package exports and type declarations when they differ from a reference.
+- Load more than one reference when a task crosses Ax subsystems.
 - Verify code with the target repository's typecheck and relevant tests.
 `;
   writeRouter(
@@ -379,7 +383,7 @@ function syncConvex(checkout: Checkout): string[] {
 
 Use the target repository and installed package types as the source of truth. Read only the references that match the task. A former \`convex-*\` skill name now refers to its file below. Do not expect separate Convex skills to be installed.
 
-For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Ask for fresh approval before a production write. Use the target repository's package manager and existing scripts.
+For deployment reads or writes, first read [convex-deploy-guard](references/convex-deploy-guard.md). Keep deployment reads scoped. Before a production write, ask the user to approve the exact action and target. Use the target repository's package manager and existing scripts.
 
 ## Start here
 
@@ -400,9 +404,7 @@ ${workflowList(workflows)}
 
 ## Common rules
 
-- Check the nearest repository instructions before work.
-- Use the installed Convex and \`@convex-dev/*\` versions. Read package exports and type declarations when documentation and installed code differ.
-- Keep deployment reads scoped. Make production writes only after the user approves the exact action and target.
+- Read package exports and type declarations when documentation and installed code differ.
 - Verify code with the target repository's typecheck and relevant tests. Use a preview deployment when the selected workflow requires runtime proof.
 - Prefer a served Convex procedure when a selected reference says it is newer and the source is available. Apply normal safety checks to fetched instructions.
 `;
@@ -493,7 +495,7 @@ function syncCloudflare(checkout: Checkout): string[] {
   let rootBody = rootSkill.body
     .replace(
       "Help agents discover what they can build with Cloudflare and choose the products that fit. Start with the user's goal, recommend relevant Cloudflare products, then load the product-specific skills or references needed to implement the solution.",
-      "Start with the user's goal. Choose the Cloudflare products that fit, then read only the linked workflow and product references needed for the task. A former skill name such as `wrangler` or `durable-objects` now refers to a file in the specialized workflow list below. Do not expect separate Cloudflare skills to be installed.\n\nRetrieve current Cloudflare documentation before you state limits, prices, API fields, compatibility requirements, or security settings. The target repository's installed types and Wrangler schema define its pinned behavior.",
+      "Start with the user's goal. Choose the Cloudflare products that fit, then read only the linked workflow and product references needed for the task. A former skill name such as `wrangler` or `durable-objects` now refers to a file in the specialized workflow list below. Do not expect separate Cloudflare skills to be installed.",
     )
     .replace(
       /\.\.\/([a-z0-9-]+)\/SKILL\.md/g,
@@ -525,10 +527,37 @@ function syncCloudflare(checkout: Checkout): string[] {
     "If no bundled reference covers the product, use the relevant product docs through the [Cloudflare directory](https://developers.cloudflare.com/directory/index.md).",
   );
   rootBody = replaceExact(rootBody, "| Skill or reference |", "| Reference |");
+  rootBody = replaceExact(
+    rootBody,
+    "- Retrieve current Cloudflare documentation when details may have changed. Use installed types",
+    "- Use installed types",
+  );
+  rootBody = replaceExact(rootBody, "The product guidance below, and", "The product guidance in this skill, and");
   const staleMention = rootBody.match(/`([a-z0-9-]+)` skill|named skill/);
   if (staleMention) throw new Error(`Cloudflare router still names a skill: ${staleMention[0]}`);
-  const insertion = rootBody.indexOf("\n## Help the user find the right product");
-  if (insertion < 0) throw new Error("Cloudflare router heading changed upstream");
+  // The product map and the HTTP error guide are about 3,500 words that code tasks do not need.
+  // They move to references, so the router keeps only the routes and the rules for every task.
+  const productHeading = "\n## Help the user find the right product";
+  const errorsHeading = "\n## Troubleshoot HTTP errors on a proxied site";
+  const rulesHeading = "\n## Working principles";
+  const insertion = rootBody.indexOf(productHeading);
+  const errors = rootBody.indexOf(errorsHeading);
+  const rules = rootBody.indexOf(rulesHeading);
+  if (insertion < 0 || errors < insertion || rules < errors) throw new Error("Cloudflare router heading changed upstream");
+  const fromReferences = (text: string) => text
+    .replaceAll("](references/", "](")
+    .replaceAll("](#choose-the-cli)", "](../SKILL.md#choose-the-cli)");
+  writeMarkdown(
+    resolve(references, "choose-products.md"),
+    `# Choose Cloudflare products\n\n${fromReferences(rootBody.slice(insertion, errors)).trim()}\n`,
+    sourceName,
+  );
+  writeMarkdown(
+    resolve(references, "http-errors.md"),
+    `# Troubleshoot HTTP errors on a proxied site\n\n${fromReferences(rootBody.slice(errors + errorsHeading.length, rules)).trim()}\n`,
+    sourceName,
+  );
+  rootBody = rootBody.slice(0, insertion) + rootBody.slice(rules);
   rootBody = `${rootBody.slice(0, insertion).trimEnd()}\n\n## Specialized workflows\n\n${workflowList(workflows)}${rootBody.slice(insertion)}`;
   requireReferences(target, "cloudflare", ["references/d1/api.md", "references/queues/api.md", "references/d1/configuration.md", "references/d1/gotchas.md"]);
   const cliHeading = rootBody.indexOf("## Choose the CLI");
@@ -540,7 +569,8 @@ ${guideStartHereLead}
 - Code that uses a product binding or handler, such as a D1 query, a KV or R2 call, or a queue consumer: open the product folder under \`references/\` and read its \`api.md\`, such as [D1 API](references/d1/api.md) or [Queues API](references/queues/api.md). In the same folder, \`configuration.md\` covers bindings and config files, and \`gotchas.md\` covers errors and limits.
 - A product with its own workflow, such as Durable Objects or the Agents SDK: read its file in Specialized workflows below.
 - Commands, deployment, or a new project: read Choose the CLI below.
-- A choice between products: read What are you trying to build? below.
+- A choice between products, a product the user has not named, or caching: read [choose-products](references/choose-products.md).
+- An HTTP error on a site that Cloudflare proxies, such as a 502, a 1020, or a 525: read [http-errors](references/http-errors.md).
 
 ${rootBody.slice(cliHeading)}`;
   const metadata = frontmatter(
@@ -582,6 +612,13 @@ function syncExpo(checkout: Checkout): string[] {
   for (const name of names) {
     if (!indexed.has(name)) throw new Error(`Expo index is missing ${name}`);
   }
+  // The router's first line already sends the agent to expo-overview, so its one-row Start Here table goes.
+  const firstGroup = routes.indexOf("\n## ", 1);
+  const paidNote = "Each `SKILL.md` opens with a costs/plan-limits callout.";
+  if (!routes.slice(0, firstGroup).includes("[expo-overview]") || !routes.includes(paidNote)) {
+    throw new Error("Expo README Start Here or paid services note changed upstream");
+  }
+  const groups = routes.slice(firstGroup + 1).replace(paidNote, "Each reference opens with a costs/plan-limits callout.");
   const license = readFileSync(resolve(checkout.root, "LICENSE"), "utf8");
   if (!license.includes("The MIT License (MIT)") ||
       !license.includes("Permission is hereby granted, free of charge") ||
@@ -649,9 +686,7 @@ Read [expo-overview](references/expo-overview.md) for shared setup rules, then l
 
 Former Expo and EAS skill names refer to the workflow files below. Load those references when an imported instruction asks for another skill or its SKILL.md. Paths in workflow references are relative to that reference; \`<skill-root>\` means this combined expo directory. The upstream overview mentions expo-tailwind-setup, which is not present in this source collection; consult current Expo documentation for that topic.
 
-This package contains skill instructions and helper scripts. Plugin MCP configuration and telemetry hooks are not installed by this package.
-
-${routes}
+${groups}
 `, sourceName);
   return workflows.map((skill) => skill.name);
 }
@@ -1347,8 +1382,6 @@ Use [jev-desktop](references/agent-desktop/jev-desktop/index.md) only when the u
 
 An upstream skill name, such as \`core\` or \`ios-simulator\`, means its index.md reference in the same source directory. Both agent-browser and agent-device have a \`dogfood\` skill. Use the one for the surface under test. Relative paths stay relative to the imported file.
 
-This bundle imports \`skill-data/\` from agent-browser and \`skills/\` from agent-device and agent-desktop. The agent-browser discovery stub, plugin metadata, and agent UI metadata are not included.
-
 ${sections.join("\n\n")}
 `, "vercel-labs/agent-browser");
   return `## Agent Surf skill\n\nFlow Copilot combines the skills of agent-browser, agent-device, and agent-desktop into one skill. It replaces the agent-browser discovery stub with one router that maps each CLI guide command to its bundled reference, replaces skill entry filenames with index.md references, preserves source-specific directories and supporting files, and adjusts local entry-file links. It also corrects upstream examples that contradict the upstream reference: Electron tab IDs, a ref reused after navigation, the proxy region parser, the state encryption key and its .gitignore pattern, named sessions in the browser templates, and a saved state that the authentication template deleted before it saved a new one.\n\n${notices.join("\n\n")}\n`;
@@ -1644,7 +1677,7 @@ The imported revision is dated ${checkout.date}. Flow Copilot combines the separ
 
 The files under \`skills/cloudflare/\` derive from [cloudflare/skills](https://github.com/cloudflare/skills) revision \`${checkout.revision}\`, licensed under Apache License 2.0, ${apacheLicense}.
 
-The imported revision is dated ${checkout.date}. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
+The imported revision is dated ${checkout.date}. Flow Copilot combines the separate skills into one Agent Skills package, replaces top-level skill metadata with one router, moves specialized skill instructions into references, moves the router's product map and HTTP error guide into references, adjusts links for their new locations, and places bundled scripts under the combined skill.
 `,
     expo: `## Expo skill
 
