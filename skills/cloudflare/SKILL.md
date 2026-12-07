@@ -4,7 +4,7 @@ description: Load this skill before you read or change code in a Cloudflare Work
 license: Apache-2.0
 metadata:
   author: flowcopilot
-  upstream: cloudflare/skills@2487fd59c1c1dea517350e38d0a80ec13e03ee30
+  upstream: cloudflare/skills@47dfc2ce969bf62acf8bc231198ade4bb02712e0
 ---
 
 <!-- Modified by Flow Copilot from cloudflare/skills. -->
@@ -12,6 +12,8 @@ metadata:
 # Discover and build with Cloudflare
 
 Start with the user's goal. Choose the Cloudflare products that fit, then read only the linked workflow and product references needed for the task. A former skill name such as `wrangler` or `durable-objects` now refers to a file in the specialized workflow list below. Do not expect separate Cloudflare skills to be installed.
+
+Default to [Vite+](https://developers.cloudflare.com/workers/vite-plugin/vite-plus/index.md) with the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) for new Workers and supported Vite-based apps. Preserve existing toolchains during unrelated changes.
 
 ## Start here
 

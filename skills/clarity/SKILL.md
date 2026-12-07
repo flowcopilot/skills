@@ -4,8 +4,8 @@ description: Load this skill before you write or rewrite prose for people or age
 license: MIT
 metadata:
   author: flowcopilot
-  upstream: cursor/plugins@398a4386fc824cb5e5aa538b156fccc93c73857a
-  upstream_matt_pocock: "mattpocock/skills@fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+  upstream: cursor/plugins@e47f6af1606775691aa53350127c70f156b16fd4
+  upstream_matt_pocock: "mattpocock/skills@b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
 ---
 
 <!-- Modified by Flow Copilot from cursor/plugins. -->

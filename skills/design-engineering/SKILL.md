@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: flowcopilot
   upstream: emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf
-  upstream_jakub_krehel: "jakubkrehel/skills@672ae44ace6aaed65b86cbb1e2fd6fbea0e79578"
+  upstream_jakub_krehel: "jakubkrehel/skills@102958398bc713f27ac352d84c0d3efce0544e95"
 ---
 
 <!-- Modified by Flow Copilot from emilkowalski/skills. -->

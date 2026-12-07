@@ -4,8 +4,8 @@ description: Load this skill before you read or change code in a project whose p
 license: Apache-2.0
 metadata:
   author: flowcopilot
-  upstream: ax-llm/ax@7f246d26619854097c66e05f59a89b58408fab04
-  upstream_version: "25.4.18"
+  upstream: ax-llm/ax@0880d606267ecb3c55145032b5b142019056ddd5
+  upstream_version: "25.4.19"
 ---
 
 <!-- Modified by Flow Copilot from ax-llm/ax. -->

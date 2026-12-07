@@ -1,7 +1,7 @@
 {
   "ax": {
     "repository": "https://github.com/ax-llm/ax.git",
-    "revision": "7f246d26619854097c66e05f59a89b58408fab04",
+    "revision": "0880d606267ecb3c55145032b5b142019056ddd5",
     "workflows": [
       "ax-agent",
       "ax-agent-context",
@@ -25,7 +25,7 @@
   },
   "cloudflare": {
     "repository": "https://github.com/cloudflare/skills.git",
-    "revision": "2487fd59c1c1dea517350e38d0a80ec13e03ee30",
+    "revision": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
     "workflows": [
       "agents-sdk",
       "artifacts",
@@ -54,7 +54,7 @@
   },
   "convex": {
     "repository": "https://github.com/get-convex/agent-skills.git",
-    "revision": "a4e8db88b6082753ddd6524066239b4919445d48",
+    "revision": "13849038a4d674250dceac448da2ae1a846d4d28",
     "workflows": [
       "convex-advisor",
       "convex-agent",
@@ -90,7 +90,7 @@
   },
   "expo": {
     "repository": "https://github.com/expo/skills.git",
-    "revision": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+    "revision": "73052129b6d06f19b5687235cda582ab8d085cf3",
     "workflows": [
       "eas-app-stores",
       "eas-hosting",
@@ -169,7 +169,7 @@
   },
   "clerk": {
     "repository": "https://github.com/clerk/skills.git",
-    "revision": "0a5a49e6fe3d57c34d307a17e0f711ccd63fb409",
+    "revision": "9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
     "workflows": [
       "clerk-backend-api",
       "clerk-billing",
@@ -215,7 +215,7 @@
   },
   "jakub-krehel": {
     "repository": "https://github.com/jakubkrehel/skills.git",
-    "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+    "revision": "102958398bc713f27ac352d84c0d3efce0544e95",
     "workflows": [
       "jakub-krehel/afk/index",
       "jakub-krehel/better-accessibility/index",
@@ -238,7 +238,7 @@
   },
   "pstack": {
     "repository": "https://github.com/cursor/plugins.git",
-    "revision": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+    "revision": "e47f6af1606775691aa53350127c70f156b16fd4",
     "workflows": [
       "pstack/technical-writing/index",
       "pstack/unslop/index"
@@ -247,7 +247,7 @@
   },
   "matt-pocock": {
     "repository": "https://github.com/mattpocock/skills.git",
-    "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+    "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
     "workflows": [
       "matt-pocock/writing-for-agents/index"
     ],
@@ -256,7 +256,7 @@
   "agent-browser": {
     "repository": "https://github.com/vercel-labs/agent-browser.git",
     "bundle": "agent-surf",
-    "revision": "1db5fe0ee5fb66edeed895fff9f562276d8329ee",
+    "revision": "72471a630e5bf22cdadcd496ec1869119e81e030",
     "workflows": [
       "agent-browser/agentcore/index",
       "agent-browser/core/index",
@@ -264,6 +264,7 @@
       "agent-browser/dogfood/index",
       "agent-browser/electron/index",
       "agent-browser/modern-web-guidance/index",
+      "agent-browser/poppy/index",
       "agent-browser/slack/index",
       "agent-browser/vercel-sandbox/index",
       "agent-browser/vercel/index",
@@ -273,7 +274,7 @@
   "agent-device": {
     "repository": "https://github.com/callstack/agent-device.git",
     "bundle": "agent-surf",
-    "revision": "86188448f4b08cca5e4d9034f503af1a56965806",
+    "revision": "29d50afd165041db83dc7c5a64549a5ab6453ebc",
     "workflows": [
       "agent-device/agent-device/index",
       "agent-device/android-emulator/index",
@@ -284,7 +285,7 @@
   "agent-desktop": {
     "repository": "https://github.com/vercel-labs/agent-desktop.git",
     "bundle": "agent-surf",
-    "revision": "3f4e8f8b438afd12dc7b64bc4786cb16983a3265",
+    "revision": "0cb38a8aa9f52837420cd891da51698d7fea81e4",
     "workflows": [
       "agent-desktop/agent-desktop-ffi/index",
       "agent-desktop/agent-desktop-linux/index",
