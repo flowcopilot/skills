@@ -8,7 +8,7 @@ Do not edit generated files under `skills/` by hand. Change `scripts/sync-upstre
 
 - Git
 - [Bun](https://bun.sh/)
-- Node.js 26.14.0 for bundled Node scripts, pinned in `mise.toml`
+- Node.js 26.15.0 for bundled Node scripts, pinned in `mise.toml`
 - [uv](https://docs.astral.sh/uv/) with Python 3.11 or later
 - `actionlint` for GitHub Actions checks
 
