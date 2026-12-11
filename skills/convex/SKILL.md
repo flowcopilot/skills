@@ -4,7 +4,7 @@ description: Load this skill before you read or change code in a project that ha
 license: Apache-2.0
 metadata:
   author: flowcopilot
-  upstream: get-convex/agent-skills@a4e8db88b6082753ddd6524066239b4919445d48
+  upstream: get-convex/agent-skills@13849038a4d674250dceac448da2ae1a846d4d28
 ---
 
 <!-- Modified by Flow Copilot from get-convex/agent-skills. -->

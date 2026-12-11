@@ -4,9 +4,9 @@ description: Load this skill before you drive a browser, an iOS or Android devic
 license: Apache-2.0 AND MIT
 metadata:
   author: flowcopilot
-  upstream: vercel-labs/agent-browser@1db5fe0ee5fb66edeed895fff9f562276d8329ee
-  upstream_agent_device: "callstack/agent-device@86188448f4b08cca5e4d9034f503af1a56965806"
-  upstream_agent_desktop: "vercel-labs/agent-desktop@3f4e8f8b438afd12dc7b64bc4786cb16983a3265"
+  upstream: vercel-labs/agent-browser@72471a630e5bf22cdadcd496ec1869119e81e030
+  upstream_agent_device: "callstack/agent-device@29d50afd165041db83dc7c5a64549a5ab6453ebc"
+  upstream_agent_desktop: "vercel-labs/agent-desktop@0cb38a8aa9f52837420cd891da51698d7fea81e4"
 ---
 
 <!-- Modified by Flow Copilot from vercel-labs/agent-browser. -->
@@ -50,6 +50,7 @@ An upstream skill name, such as `core` or `ios-simulator`, means its index.md re
 - [agentcore](references/agent-browser/agentcore/index.md): Run agent-browser on AWS Bedrock AgentCore cloud browsers.
 - [derive-client](references/agent-browser/derive-client/index.md): Reverse-engineer a website's internal API by recording browser traffic into a HAR file, then generate a standalone client or CLI that calls the endpoints directly, with no browser needed after the first recording.
 - [modern-web-guidance](references/agent-browser/modern-web-guidance/index.md): Apply Chrome's Modern Web Guidance to frontend code, then verify the built page in a real browser with agent-browser.
+- [poppy](references/agent-browser/poppy/index.md): Join a browser that agent-browser controls to a Personal Agent Protocol Session with the experimental `agent-browser poppy join` command.
 - [slack](references/agent-browser/slack/index.md): Interact with Slack workspaces using browser automation.
 - [vercel-sandbox](references/agent-browser/vercel-sandbox/index.md): Run agent-browser + Chrome inside Vercel Sandbox microVMs for browser automation from any Vercel-deployed app.
 - [vercel](references/agent-browser/vercel/index.md): Access and test Vercel deployments with agent-browser, behind Deployment Protection or at a different feature flag variant.

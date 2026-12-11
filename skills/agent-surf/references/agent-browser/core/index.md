@@ -4,7 +4,7 @@
 
 agent-browser drives Chrome over CDP or Firefox over WebDriver BiDi from the command line. A snapshot returns the page's accessibility tree with a compact `@eN` ref for each element, and you act on those refs. This guide covers the loop and the common web tasks. Detailed flags, edge cases, and specialized workflows live in references and other skills; [Load more when you need it](#load-more-when-you-need-it) says which one to load for what.
 
-Pass `--engine firefox` when opening a session to use Firefox 150 or newer. See the [Firefox engine guide](https://agent-browser.dev/engines/firefox).
+Pass `--engine firefox` when opening a session to use Firefox 150 or newer, or Zen Browser, a Gecko fork found on `PATH` and in standard install locations as a fallback to Firefox. See the [Firefox engine guide](https://agent-browser.dev/engines/firefox).
 
 ## Always use your own session
 
@@ -78,6 +78,7 @@ Load another skill with `agent-browser skills get <name>` when the task is outsi
 | `modern-web-guidance` | Apply Chrome's Modern Web Guidance to UI code and verify the built page in the browser |
 | `vercel-sandbox` | agent-browser inside Vercel Sandbox microVMs |
 | `vercel` | Vercel deployments behind Authentication, SSO, or Deployment Protection, or viewed at a different feature flag variant |
+| `poppy` | A site publishes `/.well-known/poppy.json` with a browser session endpoint and you have a Personal Agent authorizer (experimental) |
 | `agentcore` | AWS Bedrock AgentCore cloud browsers |
 
 ## Reading a page
