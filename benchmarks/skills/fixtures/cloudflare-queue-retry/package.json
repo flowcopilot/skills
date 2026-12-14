@@ -3,7 +3,7 @@
   "type": "module",
   "dependencies": {},
   "devDependencies": {
-    "wrangler": "4.11.1",
+    "cf": "1.1.0",
     "@cloudflare/workers-types": "4.20250417.0"
   }
 }
