@@ -1,5 +1,6 @@
 {
   "name": "@flowcopilot/skills",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "bench:test": "bun test benchmarks/skills",
