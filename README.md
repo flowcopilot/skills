@@ -76,4 +76,4 @@ Validation runs on pull requests, pushes to `main`, and after the weekly sync. F
 
 ## License
 
-This repository's scripts, routers, and original content are licensed under the [Apache 2.0-NC License](LICENSE). Imported upstream skills retain their source licenses as listed in [NOTICE.md](NOTICE.md).
+This repository's scripts, benchmarks, and original documentation are licensed under the [Apache 2.0-NC License](LICENSE). Generated skill bundles under `skills/` retain the upstream licenses declared in each bundle's `SKILL.md` and listed in [NOTICE.md](NOTICE.md).
